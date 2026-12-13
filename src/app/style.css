@@ -1210,7 +1210,17 @@ figcaption {
   height: auto;
 }
 .capture-gallery { --slide: 0; }
-.art1 .weather-cover { width: 100%; height: auto; }
+.weather-widget {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 24px;
+}
+.weather-widget img { display: block; width: auto; max-width: 100%; height: auto; max-height: 180px; border-radius: 12px; }
+@media (max-width: 600px) {
+  .weather-widget { grid-template-columns: 1fr; }
+}
+.art1 .weather-cover, .art2 .weather-cover { width: 100%; height: auto; }
 .capture-gallery[data-project="weather"] { background: #163748; }
 .capture-gallery[data-project="weather"] .capture-device { border-color: #6391aa; }
 .capture-gallery[data-project="weather"] .capture-options::before { background: #305d74; }

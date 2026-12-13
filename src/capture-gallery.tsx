@@ -2,7 +2,7 @@
 import { newsCaptures } from "./data";
 
 export function CaptureGallery({ captures = newsCaptures, project = "ai-news" }: {
-  captures?: typeof newsCaptures;
+  captures?: Array<(typeof newsCaptures)[number] & { width?: number; height?: number }>;
   project?: string;
 }) {
   return (
@@ -11,8 +11,8 @@ export function CaptureGallery({ captures = newsCaptures, project = "ai-news" }:
         <div className="capture-track">
           {captures.map((shot) => (
             <a key={shot.src} href={shot.src} aria-label={shot.title + " 캡처 크게 보기"}>
-              <Image src={shot.src} alt={shot.alt} width={880} height={1907}
-                sizes="(max-width:740px) 48vw, 220px" />
+              <Image src={shot.src} alt={shot.alt} width={shot.width ?? 880} height={shot.height ?? 1907}
+                sizes={project === "controller" ? "(max-width:740px) 88vw, 560px" : "(max-width:740px) 48vw, 220px"} />
             </a>
           ))}
         </div>

@@ -27,11 +27,11 @@ export default function Home() {
               Developer<span>.</span>
             </em>
           </h1>
-          <h2>모바일과 디바이스를 연결하는 이재영입니다.</h2>
+          <h2>모바일과 디바이스를 연결하는 Android 개발자 이재영</h2>
           <p>
             Kotlin 기반의 네이티브 앱부터 Bluetooth, MQTT를 활용한
             <br className="wide" /> IoT 장비 연동까지, 일상과 기술을 연결하는
-            서비스를 만듭니다.
+            서비스 개발
           </p>
           <div className="actions">
             <a className="primary" href="#projects">
@@ -117,12 +117,11 @@ export default function Home() {
           About<span>.</span>
         </h2>
         <div>
-          <h3>매체를 고르는 앱에서, 기사를 요약하는 앱까지.</h3>
+          <h3>매체를 고르는 앱에서, 기사를 요약하는 앱까지</h3>
           <p>
-            2016년 Newsto에서는 즐겨찾는 매체를 WebView로 열었습니다. 2026년 AI
-            뉴스에서는 기사 단위로 수집하고 필요한 본문만 요약합니다. 그 사이
-            날씨 앱과 장비 컨트롤러를 개발하며 화면 밖의 데이터까지 다루게
-            됐습니다.
+            2016년 Newsto에서는 WebView로 즐겨찾는 매체 열람. 이후 날씨 앱과
+            장비 컨트롤러 개발로 센서 데이터와 기기 제어까지 경험 확장.
+            2026년 AI 뉴스에서는 기사 단위 수집과 선택한 본문 요약
           </p>
           <small>대전대학교 컴퓨터공학부 · 2014.02 — 2021.02</small>
         </div>
@@ -135,14 +134,14 @@ export default function Home() {
           <small>2022.06 — 2024.12</small>
           <h3>에어시그널</h3>
           <p>
-            날씨 앱 기획과 Android 개발·배포, Bluetooth 기반 장비 제어, MQTT
-            통신 및 펌웨어 개선을 담당했습니다.
+            날씨 앱 기획과 Android 개발·배포, ESP32 장비와 Android 앱 사이의 Bluetooth 연동
+            <br />MQTT 발행·구독 통신 개발과 규격 문서 작성, 기존 펌웨어 개선
           </p>
           <small>2020.06 — 2020.08</small>
           <h3>필리스 · 인턴</h3>
           <p>
             모바일 앱 프로토타입 개발, 베타 테스트와 CS 구축, 기존 앱 디자인
-            수정에 참여했습니다.
+            수정 참여
           </p>
         </div>
       </section>

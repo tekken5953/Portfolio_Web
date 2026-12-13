@@ -221,14 +221,7 @@ export function Art({ i }: { i: number }) {
         ) : i === 1 ? (
           <Image className="weather-cover" src="/weather/cover.webp" alt="에어시그널 날씨 앱 소개 이미지와 주간·야간 화면" width={1024} height={500} sizes="(max-width: 740px) 92vw, 420px" />
         ) : (
-          <div className="wave">
-            {Array.from({ length: 24 }, (_, j) => (
-              <i
-                key={j}
-                style={{ height: 15 + Math.abs(Math.sin(j * 0.43)) * 68 }}
-              />
-            ))}
-          </div>
+            <Image className="weather-cover" src="/controller/summary.webp" alt="바이오 장치 컨트롤러 요약 화면" width={1024} height={600} sizes="(max-width: 740px) 92vw, 420px" />
         )}
       </div>
       <Icon className="corner" size={16} />
@@ -243,7 +236,7 @@ export function Diagram() {
         className="route-map"
         viewBox="0 0 470 112"
         role="img"
-        aria-label="목록 경로는 Jsoup에서 메모리를 거쳐 탭으로, 요약 경로는 본문에서 Gemini를 거쳐 Room으로 이어집니다."
+        aria-label="목록 경로는 Jsoup에서 메모리를 거쳐 탭으로, 요약 경로는 본문에서 Gemini를 거쳐 Room으로 연결"
       >
         <g fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M72 30H400m-7-4 7 4-7 4M72 86H400m-7-4 7 4-7 4" />

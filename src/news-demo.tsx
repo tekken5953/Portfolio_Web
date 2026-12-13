@@ -75,11 +75,11 @@ export function BookmarkDemo() {
             </button>
           </div>
         ))}
-        {items.length === 0 && <p>저장한 기사가 없습니다.</p>}
+        {items.length === 0 && <p>저장된 기사 없음</p>}
         <div className="snack" aria-live="polite">
           {removed !== null ? (
             <>
-              <span>북마크를 삭제했습니다.</span>
+              <span>북마크 삭제 완료</span>
               <button
                 onClick={() => {
                   setItems([...items, removed].sort());
@@ -90,7 +90,7 @@ export function BookmarkDemo() {
               </button>
             </>
           ) : (
-            <span>북마크 아이콘으로 삭제해 보세요.</span>
+            <span>북마크 아이콘을 눌러 삭제</span>
           )}
         </div>
       </div>
