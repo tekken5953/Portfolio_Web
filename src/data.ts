@@ -1,4 +1,5 @@
 export const github = "https://github.com/tekken5953";
+export const techBlog = "https://tekken5953.tistory.com/";
 export const source =
   github +
   "/CrawringNewsWithAI/blob/3d756516bb747161571767a3038f9f27e118086a/app/src/main/java/com/example/newswithai/";

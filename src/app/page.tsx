@@ -3,6 +3,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Github,
+  BookOpen,
   Layers,
   Code2,
   Radio,
@@ -10,7 +11,7 @@ import {
   Workflow,
   Smartphone,
 } from "lucide-react";
-import { archive, github, projects } from "../data";
+import { archive, github, projects, techBlog } from "../data";
 import { Art, Exhibit, Skills } from "../components";
 export default function Home() {
   return (
@@ -36,6 +37,9 @@ export default function Home() {
           <div className="actions">
             <a className="primary" href="#projects">
               프로젝트 보기 <ArrowDown size={15} />
+            </a>
+            <a className="secondary" href={techBlog}>
+              <BookOpen size={16} aria-hidden="true" /> 기술 블로그 <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a className="secondary" href={github}>
               <Github size={16} /> GitHub <ArrowUpRight size={14} />

@@ -197,6 +197,7 @@ p {
 }
 .actions {
   gap: 12px;
+  flex-wrap: wrap;
   margin-top: 28px;
 }
 .actions a,
@@ -318,6 +319,21 @@ p {
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+.exhibit-tablet {
+  width: min(82%, 400px);
+  padding: 7px;
+  border: 1px solid #637d70;
+  border-radius: 15px;
+  background: #0b1511;
+  box-shadow: 8px 14px 24px #0007;
+  transform: perspective(850px) rotateX(9deg) rotateY(-11deg) rotateZ(-5deg);
+}
+.exhibit-tablet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 .phone {
   width: 158px;
@@ -458,6 +474,25 @@ figcaption div {
 figcaption button {
   color: #d9efdf;
 }
+.exhibit figcaption {
+  position: relative;
+  z-index: 1;
+}
+.exhibit figcaption button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+.exhibit figcaption button:hover {
+  background: #263c30;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit .phoneposition { animation: exhibit-enter 240ms ease-out; }
+}
+@keyframes exhibit-enter {
+  from { opacity: 0.55; translate: 8px 0; }
+}
 .techband {
   border-block: 1px solid var(--line);
   background: var(--surface);
@@ -558,7 +593,7 @@ footer h2,
   color: #5c448d;
 }
 .art1 {
-  background-color: #163b49;
+  background-color: #123a50;
   color: #c4ecf2;
 }
 .sunshape {
@@ -573,8 +608,8 @@ footer h2,
     0 0 0 56px #85babb0d;
 }
 .art2 {
-  background-color: #302d20;
-  color: #f2dea5;
+  background-color: #102c48;
+  color: #d4e9ff;
 }
 .wave {
   display: flex;
@@ -1210,6 +1245,37 @@ figcaption {
   height: auto;
 }
 .capture-gallery { --slide: 0; }
+.capture-gallery[data-project="controller"] {
+  grid-template-columns: minmax(0, 1fr);
+  background: #132d42;
+}
+.capture-gallery[data-project="controller"] .capture-device {
+  max-width: 100%;
+  border-color: #50748b;
+  border-radius: 10px;
+}
+.capture-gallery[data-project="controller"] .capture-track img {
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: contain;
+}
+.capture-gallery[data-project="controller"] .capture-options::before { background: #30536b; }
+.controller-flow {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 32px);
+  background: #132d42;
+  color: #eaf5ff;
+  border-radius: 10px;
+}
+.controller-flow figcaption { font-weight: 700; margin-bottom: 20px; }
+.controller-flow strong { font-size: .85rem; color: #96dfed; }
+.controller-flow ol { display: flex; list-style: none; padding: 0; gap: 8px; margin: 8px 0 18px; }
+.controller-flow li { flex: 1; display: flex; align-items: center; gap: 8px; }
+.controller-flow li + li::before { content: "→"; color: #96dfed; }
+@media (max-width: 480px) {
+  .controller-flow ol { flex-direction: column; }
+  .controller-flow li + li::before { content: "↓"; }
+}
 .weather-widget {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -1220,7 +1286,21 @@ figcaption {
 @media (max-width: 600px) {
   .weather-widget { grid-template-columns: 1fr; }
 }
-.art1 .weather-cover, .art2 .weather-cover { width: 100%; height: auto; }
+.art1 .artshape,
+.art2 .artshape {
+  inset: 38px 0 0;
+  overflow: hidden;
+  transition: none;
+}
+.feature:hover :is(.art1, .art2) .artshape { transform: none; }
+.art1 .weather-cover,
+.art2 .weather-cover {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top;
+}
 .capture-gallery[data-project="weather"] { background: #163748; }
 .capture-gallery[data-project="weather"] .capture-device { border-color: #6391aa; }
 .capture-gallery[data-project="weather"] .capture-options::before { background: #305d74; }

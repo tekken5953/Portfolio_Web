@@ -25,9 +25,9 @@ export default function BluetoothController() {
       <div className="casebody">
         <aside aria-label="컨트롤러 프로젝트 목차">
           <a href="#role">팀 구성과 담당 업무</a>
-          <a href="#contract">MQTT 통신 규격 설계</a>
+          <a href="#contract">통신 프로토콜 설계</a>
           <a href="#communication">ESP32 연동과 개발 가이드</a>
-          <a href="#guide">개발 가이드 코드 발췌</a>
+          <a href="#guide">블루투스 프로토콜 구현</a>
           <a href={controllerStory.source}>Notion 프로젝트 ↗</a>
         </aside>
         <article>
@@ -38,7 +38,10 @@ export default function BluetoothController() {
           </section>
           <section id="contract">
             <div className="kicker">PROTOCOL DESIGN</div>
-            <h2>MQTT 발행·구독을 위한 통신 규격 설계</h2>
+            <h2>장치 메시지의 구조와 MQTT 통신 규격 설계</h2>
+            <h3>Bluetooth · 바이트 식별자와 상태 모델</h3>
+            <p>{controllerStory.model}</p>
+            <h3>MQTT · 발행자와 구독자 사이의 약속</h3>
             <p>{controllerStory.contract}</p>
           </section>
           <section id="communication">
@@ -56,7 +59,7 @@ export default function BluetoothController() {
           </section>
           <section id="guide">
             <div className="kicker">KOTLIN / BLUETOOTH CLASSIC</div>
-            <h2>리모트 앱 개발 가이드에서 발췌한 코드</h2>
+            <h2>블루투스 프로토콜 구현</h2>
             {controllerExcerpts.map(example => (
               <div className="note" key={example.title}>
                 <h3>{example.title}</h3><p>{example.body}</p>

@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## 작업 범위
+
+작업 전 [AGENT.md](./AGENT.md)를 읽고, 특히 「수정 요청 처리 — 절대 엄수」를 따른다.

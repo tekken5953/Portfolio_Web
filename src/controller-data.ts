@@ -2,6 +2,7 @@ export const controllerStory = {
   source: "https://jaey-portfolio.notion.site/8cf50ba3400d4ca7bfb2de7178b530b4",
   team: "기획·Android·펌웨어·디자인 각 1명으로 구성된 4인 팀에서 기획·설계 30% 참여, Android 앱 개발 전담",
   contract: "MQTT 메시지를 발행하는 쪽과 구독하는 쪽이 같은 기준으로 통신할 수 있도록 연동 규격 설계 및 문서 작성",
+  model: "장치 식별은 바이트 값과 문자열 키를 짝지은 Device 열거형으로, 측정 정보는 CPM 데이터 모델로 구분해 표현하고 펌웨어와 앱 사이에서 사용하는 프로토콜 구조를 개발 가이드로 정리",
   notes: [
     ["ESP32와 연결 · Bluetooth Classic", "Android 앱에서 RFCOMM 소켓으로 ESP32 펌웨어와 연결하고, 같은 소켓의 입력 스트림과 출력 스트림으로 장비 상태 수신과 사용자 요청 송신 처리"],
     ["구현을 따라 읽는 리모트 앱 가이드", "기기 연결 화면에서 통신 스레드로 이어지는 흐름을 구성도와 플로 차트로 정리하고, 통신 데이터를 표현하는 모델과 열거형을 프로토콜 설명과 함께 문서화"],

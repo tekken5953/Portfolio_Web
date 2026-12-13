@@ -14,6 +14,8 @@ import {
   Github,
   ChevronLeft,
   ChevronRight,
+  Pause,
+  Play,
   Wifi,
   Layers,
   Radio,
@@ -21,7 +23,8 @@ import {
   BatteryFull,
 } from "lucide-react";
 import { Droid, Terrain } from "./device";
-import { github, projects, source, stages, newsCaptures } from "./data";
+import { controllerScreens } from "./controller-data";
+import { github, projects, source, stages, newsCaptures, techBlog } from "./data";
 const nav = ["Projects", "About", "Experience", "Skills", "Contact"];
 function Header() {
   const pathname = usePathname();
@@ -104,7 +107,7 @@ export function Footer() {
         <div className="footrow">
           <span>이재영 · Android Developer</span>
           <a href={github}>GitHub ↗</a>
-          <a href="https://tekken5953.tistory.com/">기술 블로그 ↗</a>
+          <a href={techBlog}>기술 블로그 ↗</a>
           <a href="#top" aria-label="맨 위로">
             <ArrowUp size={18} />
           </a>
@@ -118,18 +121,14 @@ export function Phone({ slide = 0 }: { slide?: number }) {
     <div className="phone">
       <div className="screen">
         <div className="camera" />
-        {slide !== 2 ? (
+        {slide === 0 ? (
           <Image
             sizes="158px"
-            width={slide === 0 ? 880 : 240}
-            height={slide === 0 ? 1907 : 520}
+            width={880}
+            height={1907}
             className="actual"
-            src={slide === 0 ? newsCaptures[1].src : "/movie.webp"}
-            alt={
-              slide === 0
-                ? newsCaptures[1].alt
-                : "Movie Player 앱의 실제 영상 선택 화면"
-            }
+            src={newsCaptures[1].src}
+            alt={newsCaptures[1].alt}
           />
         ) : (
           <>
@@ -164,11 +163,23 @@ export function Phone({ slide = 0 }: { slide?: number }) {
 }
 export function Exhibit() {
   const [i, set] = useState(0);
+  const [playing, setPlaying] = useState(true);
   const captions = [
-    "AI News · 실제 기사 목록",
-    "Movie Player · 실제 앱 화면",
+    "AI News · Smartphone",
+    "BioBats Remote · Tablet",
     "Android Native · 디바이스 도식",
   ];
+  const slideCount = captions.length;
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => set((current) => (current + 1) % slideCount), 5000);
+    return () => window.clearTimeout(timer);
+  }, [i, playing, slideCount]);
+
+  function moveSlide(direction: number) {
+    set((current) => (current + direction + slideCount) % slideCount);
+  }
   return (
     <figure className="exhibit">
       <div className="drawing">
@@ -179,22 +190,37 @@ export function Exhibit() {
         <div className="orbit o2" />
         <div className="callout c1">DISPLAY</div>
         <div className="callout c2">NATIVE OS</div>
-        <div className="phoneposition">
-          <Phone slide={i} />
+        <div className="phoneposition" key={i}>
+          {i === 1 ? (
+            <div className="exhibit-tablet">
+              <Image
+                src={controllerScreens[0].src}
+                alt={controllerScreens[0].alt}
+                width={controllerScreens[0].width}
+                height={controllerScreens[0].height}
+                sizes="(max-width: 540px) 76vw, 400px"
+              />
+            </div>
+          ) : (
+            <Phone slide={i} />
+          )}
         </div>
         <span className="axis">X ─── Y</span>
       </div>
       <figcaption>
-        <span aria-live="polite">
+        <span aria-live={playing ? "off" : "polite"}>
           <i /> {captions[i]}
         </span>
         <div>
-          <button aria-label="이전 화면" onClick={() => set((i + 2) % 3)}>
+          <button type="button" aria-label="이전 화면" onClick={() => moveSlide(-1)}>
             <ChevronLeft size={16} />
           </button>
-          <small>0{i + 1} / 03</small>
-          <button aria-label="다음 화면" onClick={() => set((i + 1) % 3)}>
+          <small>0{i + 1} / 0{slideCount}</small>
+          <button type="button" aria-label="다음 화면" onClick={() => moveSlide(1)}>
             <ChevronRight size={16} />
+          </button>
+          <button type="button" aria-label={playing ? "자동 전환 일시 정지" : "자동 전환 재생"} onClick={() => setPlaying(!playing)}>
+            {playing ? <Pause size={16} /> : <Play size={16} />}
           </button>
         </div>
       </figcaption>
