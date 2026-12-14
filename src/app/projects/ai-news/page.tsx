@@ -79,30 +79,23 @@ export default function News() {
               [
                 "메모리에서 기사 15개씩 표시",
                 "Presenter가 분야별 다음 인덱스와 로딩 상태 관리. 스크롤하면 Repository가 메모리에 있는 목록에서 다음 15개 조회",
-                "subList(startIdx, endIdx)",
                 "data/NewsRepository.kt",
               ],
               [
                 "기사 URL로 요약 재사용",
                 "본문이 있을 때만 Gemini에 요약 요청. 결과는 기사 URL을 키로 Room에 저장하고, 같은 기사를 다시 열면 저장된 요약 표시",
-                "URL → Gemini → Room",
                 "data/SummaryRepository.kt",
               ],
               [
                 "직전 북마크 삭제 취소",
                 "북마크는 목록에서 즉시 제거하고, 삭제한 항목은 임시 보관. Snackbar에서 실행 취소를 누르면 Presenter가 해당 북마크 복원",
-                "SnackbarResult.ActionPerformed",
                 "view/NewsScreen.kt",
               ],
-            ].map(([title, desc, code, path]) => (
+            ].map(([title, desc, path]) => (
               <div className="note" key={path}>
                 <h3>{title}</h3>
                 <p>{desc}</p>
-                {path === "data/NewsRepository.kt" ? (
-                  <SourceExcerpt />
-                ) : (
-                  <code>{code}</code>
-                )}
+                {path === "data/NewsRepository.kt" && <SourceExcerpt />}
                 <a href={source + path}>
                   {path.split("/").pop()} <ArrowUpRight size={14} />
                 </a>

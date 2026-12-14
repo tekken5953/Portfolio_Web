@@ -108,7 +108,7 @@ export default function Home() {
           프로젝트 기록<span>.</span>
         </h2>
         {archive.map(([y, n, d, r]) => (
-          <a className="archive" key={r} href={github + "/" + r}>
+            <a className="archive" key={r} href={`/projects/${r}`}>
             <small>{y}</small>
             <strong>{n}</strong>
             <span>{d}</span>

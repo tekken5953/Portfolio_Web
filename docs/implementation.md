@@ -39,3 +39,17 @@ AI News 상세의 요약·흐름·구현 노트는 동작과 데이터 처리 �
 메인 미리보기 두 번째 슬라이드에 BioBats Remote 실제 가로형 태블릿 화면 배치. 첫 번째 스마트폰 화면과 기존 5초 전환 유지.
 
 대표 프로젝트 FIG 02·03의 이미지와 상단 라벨 영역 분리. 배너 배경을 각 프로젝트의 청색 계열에 맞추고 호버 중에도 경계 유지.
+
+## 일반 프로젝트 5개 상세 구현
+
+`/projects/[slug]` 동적 라우트와 `src/archive-data.ts` 콘텐츠 모델을 추가해 Movie Player, Market Matcher, Health Manager, Lunch Betting, Newsto 상세 페이지를 구현했다. Next.js 16의 비동기 `params`와 `generateStaticParams`를 사용해 5개 경로를 정적으로 생성한다.
+
+각 페이지는 프로젝트 요약, 데이터 흐름, 핵심 기술 코드 레퍼런스, 확인 범위와 개선 방향으로 구성한다. 분석 문서에서 확인된 Java·ExoPlayer·Retrofit·SQLite·AlarmManager·Firebase·WebView 등의 적용 위치와 GitHub 원본 링크를 콘텐츠 데이터로 분리했다. 확인되지 않은 성능 수치와 장애 해결 경험은 노출하지 않는다.
+
+Movie Player는 저장소에 있던 `/public/movie.webp`와 실제 GIF 2개를 사용했다. Market Matcher는 사용자가 제공한 실제 화면 4장을 `public/market-matcher/`에 추가했다. Health Manager, Lunch Betting, Newsto는 현재 작업 폴더에서 노션 공개 화면 원본을 확보하지 못해 실제 앱처럼 보이는 가짜 캡처를 만들지 않고, 공개 이미지 자료 부재를 표시한 설명용 시각 패널을 사용했다.
+
+Movie Player는 GitHub README에 연결된 영상 목록·재생 GIF 2개를 `public/movie-player/`에 추가하고 공통 [MoviePlayerGifs](../src/components.tsx) 컴포넌트에서 실제 동작 시연 영역으로 표시한다. 로컬 브라우저에서 두 GIF의 실제 이미지 크기 로딩을 확인했다.
+
+Market Matcher의 별도 갤러리는 제거하고 대표 1·2·3 프로젝트와 같은 공통 `CaptureGallery`를 상세 페이지 상단 카드에 연결했다. 같은 방식으로 공개 캡처를 확보한 Health Manager, Lunch Betting, Newsto도 상단 슬라이드로 통일했다. Movie Player만 GIF 시연 특성상 기존 별도 GIF 섹션을 유지한다.
+
+타입 검사·ESLint·프로덕션 빌드를 재실행했고, 로컬 브라우저에서 `/projects/movie-player`와 `/projects/health-manager`의 상단 이미지·목차·데이터 흐름·코드 레퍼런스·원본 링크를 확인했다. 노션 브라우저 확인은 현재 세션의 브라우저 접근 호스트 부재로 추가 진행하지 못했다.

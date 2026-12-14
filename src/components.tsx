@@ -127,8 +127,8 @@ export function Phone({ slide = 0 }: { slide?: number }) {
             width={880}
             height={1907}
             className="actual"
-            src={newsCaptures[1].src}
-            alt={newsCaptures[1].alt}
+            src={newsCaptures[0].src}
+            alt={newsCaptures[0].alt}
           />
         ) : (
           <>
@@ -227,6 +227,47 @@ export function Exhibit() {
     </figure>
   );
 }
+
+export function MoviePlayerGifs() {
+  const clips = [
+    {
+      src: "/movie-player/movie-list.gif",
+      title: "영상 목록 화면",
+      alt: "Movie Player 영상 목록에서 Big Buck Bunny를 선택하는 GIF",
+      description: "포스터와 제목이 있는 영상 목록에서 재생할 항목 선택",
+    },
+    {
+      src: "/movie-player/movie-player.gif",
+      title: "영상 재생 화면",
+      alt: "Movie Player에서 영상이 재생되는 GIF",
+      description: "ExoPlayer 기반 재생 화면과 영상 컨트롤 확인",
+    },
+  ];
+
+  return (
+    <section className="movie-gifs" aria-labelledby="movie-gifs-title">
+      <div className="kicker"><i /> APPLICATION SHOWCASE</div>
+      <div className="movie-gifs-heading">
+        <h2 id="movie-gifs-title">목록에서 재생까지<span>.</span></h2>
+        <small>Movie Player App · 실제 프로젝트 GIF</small>
+      </div>
+      <div className="movie-gifs-grid">
+        {clips.map((clip) => (
+          <figure key={clip.src}>
+            <div className="movie-gif-frame">
+              <Image src={clip.src} alt={clip.alt} width={320} height={568} unoptimized />
+            </div>
+            <figcaption>
+              <strong>{clip.title}</strong>
+              <span>{clip.description}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Art({ i }: { i: number }) {
   const Icon = [Layers, Radio, Code2][i];
   return (

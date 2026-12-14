@@ -38,26 +38,26 @@ export const projects = [
   },
 ];
 export const archive = [
-  ["2023", "Movie Player", "재생 위치 저장과 복원", "MoviePlayerApp"],
+  ["2023", "Movie Player", "재생 위치 저장과 복원", "movie-player"],
   [
     "2019",
     "Market Matcher",
     "판매자와 관리자별 발주 관리",
-    "Android_MarketAndroid",
+    "market-matcher",
   ],
   [
     "2021",
     "Health Manager",
     "날짜별 복약 메모와 반복 알림",
-    "Andoird_HealthManager",
+    "health-manager",
   ],
   [
     "2018",
     "Lunch Betting",
     "회전각으로 당첨자를 계산하는 룰렛",
-    "Android_LunchBetting",
+    "lunch-betting",
   ],
-  ["2016", "Newsto", "즐겨찾는 매체를 WebView로 열람", "Android_Newsto"],
+  ["2016", "Newsto", "즐겨찾는 매체를 WebView로 열람", "newsto"],
 ];
 export const stages = [
   [
@@ -87,17 +87,17 @@ export const stages = [
 ];
 export const newsCaptures = [
   {
-    title: "관심 키워드",
-    src: "/ai-news/keywords.webp",
-    alt: "관심 키워드 설정 창에 주식과 AI가 등록된 화면",
-    description: "관심 키워드 등록 및 관심 뉴스 우선 표시 여부 선택",
-  },
-  {
     title: "분야별 목록",
     src: "/ai-news/feed.webp",
     alt: "정치 탭의 기사 목록에서 관심 키워드 AI가 포함된 기사가 테두리로 강조된 화면",
     description:
       "분야 탭에서 기사를 훑으며 관심 키워드와 일치하는 제목 확인",
+  },
+  {
+    title: "관심 키워드",
+    src: "/ai-news/keywords.webp",
+    alt: "관심 키워드 설정 창에 주식과 AI가 등록된 화면",
+    description: "관심 키워드 등록 및 관심 뉴스 우선 표시 여부 선택",
   },
   {
     title: "세 줄 요약",

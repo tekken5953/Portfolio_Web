@@ -29,7 +29,7 @@ export default function Weather() {
           <a href="#widget">홈 화면 위젯</a>
           <a href="#release">출시와 광고 운영</a>
           <a href="#implementation">구현 노트</a>
-          <a href="#code">위치와 실외 대기질 코드 예시</a>
+          <a href="#code">위치와 실외 대기질 동작 흐름</a>
           <a href={weatherStory.source}>Notion 프로젝트 ↗</a>
         </aside>
         <article>
@@ -70,14 +70,13 @@ export default function Weather() {
             {weatherStory.notes.map(([title, body]) => <div className="note" key={title}><h3>{title}</h3><p>{body}</p></div>)}
           </section>
           <section id="code">
-            <div className="kicker">KOTLIN</div>
+            <div className="kicker">IMPLEMENTATION FLOW</div>
             <h2>어느 지역의 공기인지, 무엇을 측정했는지</h2>
-            <p>실제 화면을 바탕으로 재구성한 Kotlin 예시 · 앱 원본 코드 발췌 아님</p>
-            {weatherExamples.map(({ title, shot, description, code }) => (
+            <p>실제 화면과 공개된 프로젝트 설명을 바탕으로 정리한 동작 흐름 · 앱 원본 코드 발췌 아님</p>
+            {weatherExamples.map(({ title, shot, description }) => (
               <div className="note" key={title}>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <div className="excerpt"><pre tabIndex={0} aria-label={title}><code>{code}</code></pre></div>
                 <a href={shot.src}>{shot.title} 실제 화면 보기 <ArrowUpRight size={14} /></a>
               </div>
             ))}
