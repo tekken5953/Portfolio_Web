@@ -38,10 +38,10 @@ export default function Home() {
             <a className="primary" href="#projects">
               프로젝트 보기 <ArrowDown size={15} />
             </a>
-            <a className="secondary" href={techBlog}>
+            <a className="secondary" href={techBlog} target="_blank" rel="noopener noreferrer">
               <BookOpen size={16} aria-hidden="true" /> 기술 블로그 <ArrowUpRight size={14} aria-hidden="true" />
             </a>
-            <a className="secondary" href={github}>
+            <a className="secondary" href={github} target="_blank" rel="noopener noreferrer">
               <Github size={16} /> GitHub <ArrowUpRight size={14} />
             </a>
           </div>

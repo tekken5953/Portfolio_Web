@@ -9,10 +9,16 @@ export function CaptureGallery({ captures = newsCaptures, project = "ai-news" }:
     <section className="capture-gallery" data-project={project} aria-label="실제 앱 화면">
       <div className="capture-device">
         <div className="capture-track">
-          {captures.map((shot) => (
+          {captures.map((shot, index) => (
             <a key={shot.src} href={shot.src} aria-label={shot.title + " 캡처 크게 보기"}>
               <Image src={shot.src} alt={shot.alt} width={shot.width ?? 880} height={shot.height ?? 1907}
-                sizes={project === "controller" ? "(max-width:740px) 88vw, 560px" : "(max-width:740px) 48vw, 220px"} />
+                sizes={project === "controller"
+                  ? "(max-width:740px) 88vw, 560px"
+                  : project === "lunch-betting"
+                    ? "(max-width:740px) 88vw, 360px"
+                    : "(max-width:740px) 48vw, 220px"}
+                unoptimized={project === "lunch-betting"}
+                loading={index === 0 ? "eager" : "lazy"} />
             </a>
           ))}
         </div>

@@ -21,6 +21,10 @@ import {
   Radio,
   Code2,
   BatteryFull,
+  Users,
+  Utensils,
+  Shuffle,
+  BookmarkCheck,
 } from "lucide-react";
 import { Droid, Terrain } from "./device";
 import { controllerScreens } from "./controller-data";
@@ -65,7 +69,7 @@ function Header() {
           ))}
         </nav>
         <div className="tools">
-          <a href={github} aria-label="GitHub">
+          <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <Github size={18} />
           </a>
           <button
@@ -106,8 +110,8 @@ export function Footer() {
         </h2>
         <div className="footrow">
           <span>이재영 · Android Developer</span>
-          <a href={github}>GitHub ↗</a>
-          <a href={techBlog}>기술 블로그 ↗</a>
+          <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href={techBlog} target="_blank" rel="noopener noreferrer">기술 블로그 ↗</a>
           <a href="#top" aria-label="맨 위로">
             <ArrowUp size={18} />
           </a>
@@ -161,13 +165,43 @@ export function Phone({ slide = 0 }: { slide?: number }) {
     </div>
   );
 }
+function ServicePlanningChart() {
+  const stages = [
+    { icon: Users, tone: "problem" },
+    { icon: Utensils, tone: "plan" },
+    { icon: Shuffle, tone: "play" },
+    { icon: BookmarkCheck, tone: "result" },
+  ];
+
+  return (
+    <div className="service-plan-note" aria-label="Lunch Betting 서비스 플로우 차트">
+      <div className="service-plan-note-top" aria-hidden="true" />
+      <div className="service-plan-paper">
+        <div className="service-plan-orbit orbit-a" aria-hidden="true" />
+        <div className="service-plan-orbit orbit-b" aria-hidden="true" />
+        <div className="service-plan-flow">
+          {stages.map((stage, index) => (
+            <div className="service-plan-step" key={stage.tone}>
+              <div className={`service-plan-node ${stage.tone}`}>
+                <stage.icon aria-hidden="true" strokeWidth={1.5} />
+              </div>
+              {index < stages.length - 1 && <i className="service-plan-arrow" aria-hidden="true" />}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="service-plan-note-shadow" aria-hidden="true" />
+    </div>
+  );
+}
+
 export function Exhibit() {
   const [i, set] = useState(0);
   const [playing, setPlaying] = useState(true);
   const captions = [
     "AI News · Smartphone",
     "BioBats Remote · Tablet",
-    "Android Native · 디바이스 도식",
+    "Service Design · Planning",
   ];
   const slideCount = captions.length;
 
@@ -201,6 +235,8 @@ export function Exhibit() {
                 sizes="(max-width: 540px) 76vw, 400px"
               />
             </div>
+          ) : i === 2 ? (
+            <ServicePlanningChart />
           ) : (
             <Phone slide={i} />
           )}
@@ -240,7 +276,7 @@ export function MoviePlayerGifs() {
       src: "/movie-player/movie-player.gif",
       title: "영상 재생 화면",
       alt: "Movie Player에서 영상이 재생되는 GIF",
-      description: "ExoPlayer 기반 재생 화면과 영상 컨트롤 확인",
+      description: "재생 화면과 영상 컨트롤 확인",
     },
   ];
 
@@ -288,7 +324,7 @@ export function Art({ i }: { i: number }) {
         ) : i === 1 ? (
           <Image className="weather-cover" src="/weather/cover.webp" alt="에어시그널 날씨 앱 소개 이미지와 주간·야간 화면" width={1024} height={500} sizes="(max-width: 740px) 92vw, 420px" />
         ) : (
-            <Image className="weather-cover" src="/controller/summary.webp" alt="바이오 장치 컨트롤러 요약 화면" width={1024} height={600} sizes="(max-width: 740px) 92vw, 420px" />
+            <Image className="weather-cover" src="/controller/pump.webp" alt="BioBats Remote 장치의 펌프 제어 화면" width={1024} height={600} sizes="(max-width: 740px) 92vw, 420px" />
         )}
       </div>
       <Icon className="corner" size={16} />
@@ -358,6 +394,10 @@ export function Skills() {
     "Bluetooth Classic",
     "MQTT",
   ];
+  const skillDescriptions: Record<string, string> = {
+    "Bluetooth Classic": "RFCOMM 소켓으로 ESP32 장비와 연결하고 상태 수신·제어 명령 송신 처리",
+    MQTT: "장비 메시지의 발행·구독 규격을 설계하고 앱과 펌웨어 사이의 상태 동기화 처리",
+  };
   const [tag, set] = useState(skills[0]);
   return (
     <div>
@@ -373,7 +413,7 @@ export function Skills() {
           .filter((p) => p.tags.includes(tag))
           .map((p) => (
             <p key={p.slug}>
-              <a href={p.url}>{p.name} ↗</a> — {p.summary}
+              <a href={p.url}>{p.name} ↗</a> — {skillDescriptions[tag] ?? p.summary}
             </p>
           ))}
       </div>

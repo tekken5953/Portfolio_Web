@@ -335,6 +335,106 @@ p {
   height: auto;
   border-radius: 8px;
 }
+.service-plan-note {
+  position: relative;
+  width: min(42%, 180px);
+  aspect-ratio: 158 / 305;
+  padding: 14px 8px 10px;
+  border: 1px solid #7f9a88;
+  border-radius: 4px 3px 5px 2px;
+  background: linear-gradient(145deg, #b9cbbd, #46534b 18%, #18221d 82%, #96ad9d);
+  box-shadow: 10px 16px 28px #0008;
+  transform: perspective(900px) rotateX(6deg) rotateY(-8deg) rotateZ(-4deg);
+}
+.service-plan-note-top {
+  display: none;
+}
+.service-plan-paper {
+  position: relative;
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #55715e;
+  border-radius: 19px;
+  background: radial-gradient(circle at 50% 45%, #315640, #101a15 70%);
+}
+.service-plan-paper::before,
+.service-plan-paper::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border: 1px solid #9cc7a6;
+  border-radius: 50%;
+  opacity: .7;
+}
+.service-plan-paper::before { top: 12%; left: 17%; }
+.service-plan-paper::after { right: 15%; bottom: 16%; }
+.service-plan-note-shadow {
+  display: none;
+}
+.service-plan-flow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+.service-plan-step {
+  position: relative;
+}
+.service-plan-node {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #ffffff85;
+  border-radius: 50%;
+  background: #ffffff17;
+  box-shadow: 0 0 0 5px #ffffff08, 0 5px 14px #0005;
+}
+.service-plan-node svg {
+  width: 18px;
+  height: 18px;
+  color: #f0c875;
+}
+.service-plan-node.problem { border-color: #d9775e; }
+.service-plan-node.plan { border-color: #e2a44e; }
+.service-plan-node.play { border-color: #7dbb65; }
+.service-plan-node.result { border-color: #6ea8c9; }
+.service-plan-arrow {
+  position: absolute;
+  top: 43px;
+  left: 50%;
+  right: -14px;
+  width: 1px;
+  height: 22px;
+  background: #9fc6a9;
+  transform: translateX(-50%);
+}
+.service-plan-arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid #9fc6a9;
+  border-bottom: 1px solid #9fc6a9;
+  transform: rotate(45deg);
+}
+.service-plan-orbit {
+  position: absolute;
+  width: 72%;
+  height: 38%;
+  border: 1px dashed #97733888;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+.orbit-a { transform: rotate(-24deg); }
+.orbit-b { width: 52%; height: 62%; transform: rotate(32deg); }
+.service-plan-step:last-child .service-plan-arrow { display: none; }
 .phone {
   width: 158px;
   height: 305px;
@@ -741,6 +841,10 @@ footer {
   font-size: 30px;
   letter-spacing: -0.06em;
 }
+.casehero:has(.capture-gallery[data-project="lunch-betting"]) {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr);
+  gap: 4%;
+}
 .casebody {
   display: grid;
   grid-template-columns: 1fr 3fr;
@@ -916,6 +1020,12 @@ summary {
   .phone {
     scale: 0.87;
   }
+  .service-plan-note {
+    width: min(48%, 175px);
+  }
+  .service-plan-flow {
+    gap: 19px;
+  }
   .techband .wrap {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1009,6 +1119,9 @@ summary {
   }
   .casehero h2 {
     margin: 12px 0;
+  }
+  .casehero:has(.capture-gallery[data-project="lunch-betting"]) {
+    grid-template-columns: 1fr;
   }
   .casehero .artshape {
     scale: 1;
@@ -1315,9 +1428,51 @@ figcaption {
 .capture-gallery[data-project="weather"] .capture-options::before { background: #305d74; }
 .capture-gallery[data-project="weather"] .capture-choice small,
 .capture-gallery[data-project="weather"] .capture-descriptions p { color: #d0e9f6; }
+.capture-gallery[data-project="lunch-betting"] {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr);
+  background: linear-gradient(135deg, #3a2418, #241815);
+}
+.capture-gallery[data-project="lunch-betting"] .capture-device {
+  max-width: 264px;
+  width: 100%;
+  border-color: #8d5a2e;
+  background: #1b0f0a;
+}
+.capture-gallery[data-project="lunch-betting"] .capture-track img {
+  aspect-ratio: 2 / 4.2;
+  object-fit: contain;
+  object-position: center;
+  background: #1b0f0a;
+}
+.capture-gallery[data-project="lunch-betting"] .capture-options::before { background: #67401f; }
+.capture-gallery[data-project="newsto"] {
+  background: linear-gradient(135deg, #0c5e9d, #123a63);
+}
+.capture-gallery[data-project="newsto"] .capture-device {
+  max-width: 214px;
+  border-color: #62b5ef;
+  background: #fff;
+}
+.capture-gallery[data-project="newsto"] .capture-track img {
+  aspect-ratio: 2000 / 3949;
+  object-fit: cover;
+  object-position: center top;
+}
+.capture-gallery[data-project="newsto"] .capture-track a:nth-child(3) img {
+  object-fit: contain;
+  object-position: center;
+  background: #2699e8;
+}
+.capture-gallery[data-project="newsto"] .capture-options::before { background: #1f75b7; }
+.capture-gallery[data-project="newsto"] .capture-choice small,
+.capture-gallery[data-project="newsto"] .capture-descriptions p { color: #d5edff; }
 .capture-gallery:has(input[value="1"]:checked) { --slide: 1; }
 .capture-gallery:has(input[value="2"]:checked) { --slide: 2; }
 .capture-gallery:has(input[value="3"]:checked) { --slide: 3; }
+.capture-gallery:has(input[value="4"]:checked) { --slide: 4; }
+.capture-gallery:has(input[value="5"]:checked) { --slide: 5; }
+.capture-gallery:has(input[value="6"]:checked) { --slide: 6; }
+.capture-gallery:has(input[value="7"]:checked) { --slide: 7; }
 .capture-track {
   display: flex;
   transform: translateX(calc(-100% * var(--slide)));
@@ -1355,7 +1510,11 @@ figcaption {
 .capture-gallery:has(input[value="0"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(1),
 .capture-gallery:has(input[value="1"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(2),
 .capture-gallery:has(input[value="2"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(3),
-.capture-gallery:has(input[value="3"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(4) {
+.capture-gallery:has(input[value="3"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(4),
+.capture-gallery:has(input[value="4"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(5),
+.capture-gallery:has(input[value="5"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(6),
+.capture-gallery:has(input[value="6"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(7),
+.capture-gallery:has(input[value="7"]:checked) :is(.capture-track, .capture-descriptions) > :nth-child(8) {
   visibility: visible;
   interactivity: auto;
 }

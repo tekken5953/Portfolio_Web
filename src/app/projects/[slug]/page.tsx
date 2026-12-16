@@ -81,12 +81,13 @@ export default async function ArchiveProjectPage({ params }: { params: Promise<{
               </div>
             ))}
           </section>
-          <section id="limits">
-            <div className="kicker">SCOPE &amp; NEXT</div>
-            <h2>확인 범위와 개선 방향</h2>
-            <p>{project.limitation}</p>
-            <p>성능 수치와 과거 장애 해결 경험은 공개 자료에서 확인되지 않아 별도 성과로 기재하지 않음</p>
-          </section>
+          {project.limitation && (
+            <section id="limits">
+              <div className="kicker">SCOPE &amp; NEXT</div>
+              <h2>확인 범위와 개선 방향</h2>
+              <p>{project.limitation}</p>
+            </section>
+          )}
           <div className="archive-links">
             <a className="back" href={project.source}>GitHub 원본 코드 <ArrowUpRight size={16} /></a>
             <Link className="back" href="/#archive">다른 프로젝트 보기 <ArrowUpRight size={16} /></Link>

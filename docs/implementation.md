@@ -53,3 +53,16 @@ Movie Player는 GitHub README에 연결된 영상 목록·재생 GIF 2개를 `pu
 Market Matcher의 별도 갤러리는 제거하고 대표 1·2·3 프로젝트와 같은 공통 `CaptureGallery`를 상세 페이지 상단 카드에 연결했다. 같은 방식으로 공개 캡처를 확보한 Health Manager, Lunch Betting, Newsto도 상단 슬라이드로 통일했다. Movie Player만 GIF 시연 특성상 기존 별도 GIF 섹션을 유지한다.
 
 타입 검사·ESLint·프로덕션 빌드를 재실행했고, 로컬 브라우저에서 `/projects/movie-player`와 `/projects/health-manager`의 상단 이미지·목차·데이터 흐름·코드 레퍼런스·원본 링크를 확인했다. 노션 브라우저 확인은 현재 세션의 브라우저 접근 호스트 부재로 추가 진행하지 못했다.
+외부 프로필 링크(GitHub·기술 블로그)는 새 창에서 열고 `noopener noreferrer`를 적용했다.
+Health Manager에 사용자 제공 ZIP의 실제 화면 6장을 `public/health-manager/3.png`부터 `8.png`로 추가하고, 기존 상단 `CaptureGallery` 목록에 연결했다.
+Health Manager의 구현 노트에 GitHub 소스 기준 SQLiteOpenHelper·MedContract 스키마·FileProvider 이미지 파일 생성 흐름을 실제 코드 발췌와 함께 추가했다.
+CaptureGallery의 선택 CSS가 4개 슬라이드까지만 처리하던 문제를 수정해 8개 이미지 모두에 슬라이드 이동·설명·확대 링크를 적용했다.
+Health Manager 상단 갤러리는 메인화면을 1번으로 이동하고 기존 지도 화면·복약 알림 슬라이드 2개를 제거해 총 6개 화면으로 정리했다.
+Movie Player 구현 노트는 단일 `setMediaItem` 호출문 대신 재생 위치 저장·복원·완주 시 삭제 흐름과 assets JSON의 제목·URL·포스터 목록 변환 코드를 실제 저장소 기준으로 추가했다. ExoPlayer 2는 상단 태그와 Overview에만 명시했다.
+포트폴리오 전체 구조도는 `public/portfolio-architecture.svg`로 내보냈다. Next.js App Router 네비게이션, 콘텐츠 데이터와 공통 UI의 연결, 상세 페이지 렌더링 흐름, 8개 Android 프로젝트의 기술 스택을 한 장에 정리했다.
+
+## 메인 Skills 탭 로컬 장애
+
+3000번 프로덕션 서버에서 이전 빌드의 해시가 붙은 `/_next/static/` JavaScript와 CSS 요청이 HTTP 500을 반환했다. 현재 빌드에는 다른 해시의 파일이 있었고, React 이벤트 처리기가 연결되지 않아 버튼을 눌러도 기본 Kotlin 목록이 유지됐다. 3001번 개발 서버에서는 같은 탭과 프로젝트 필터가 정상 동작했다.
+
+같은 작업 폴더에서 실행 중인 `npm run start`가 사용하는 `.next`를 다시 빌드해 덮어쓰지 않는다. 평소 확인은 `npm run dev`로 하고, 프로덕션 확인이 필요하면 기존 프로덕션 서버를 종료한 뒤 `npm run build`, `npm run start` 순으로 실행한다.
