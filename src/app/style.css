@@ -374,6 +374,21 @@ p {
 .service-plan-note-shadow {
   display: none;
 }
+.ai-development-art {
+  position: relative;
+  width: min(76%, 270px);
+  overflow: hidden;
+  border: 1px solid #6e8df0;
+  border-radius: 12px;
+  background: #0c122c;
+  box-shadow: 12px 18px 28px #0008;
+  transform: perspective(850px) rotateX(8deg) rotateY(-10deg) rotateZ(-3deg);
+}
+.ai-development-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .service-plan-flow {
   position: relative;
   z-index: 1;
@@ -577,6 +592,12 @@ figcaption button {
 .exhibit figcaption {
   position: relative;
   z-index: 1;
+}
+.exhibit figcaption > span {
+  min-width: 0;
+  max-width: calc(100% - 150px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .exhibit figcaption button {
   width: 44px;
@@ -812,6 +833,35 @@ h3 {
   padding-block: 20px;
   gap: 20px;
   font-size: 13px;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 28px 34px;
+}
+.contact-links a {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.contact-links small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.contact-links span {
+  overflow-wrap: anywhere;
+  font-size: 15px;
 }
 .footrow span {
   margin-right: auto;
@@ -1079,6 +1129,10 @@ summary {
   .footrow {
     flex-wrap: wrap;
     gap: 14px;
+  }
+  .contact-links {
+    grid-template-columns: 1fr;
+    margin-block: 24px 28px;
   }
   .casehero {
     gap: 20px;

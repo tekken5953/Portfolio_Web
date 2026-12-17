@@ -108,6 +108,16 @@ export function Footer() {
         <h2>
           Contact<span>.</span>
         </h2>
+        <div className="contact-links" aria-label="연락처">
+          <a href="mailto:dlwodud5953@gmail.com">
+            <small>Email</small>
+            <span>dlwodud5953@gmail.com</span>
+          </a>
+          <a href="tel:010-4180-5953">
+            <small>Phone</small>
+            <span>010-4180-5953</span>
+          </a>
+        </div>
         <div className="footrow">
           <span>이재영 · Android Developer</span>
           <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -195,12 +205,27 @@ function ServicePlanningChart() {
   );
 }
 
+function AiDevelopmentArt() {
+  return (
+    <div className="ai-development-art">
+      <Image
+        src="/ai-development-v2.png"
+        alt="AI를 활용한 스크립트 작성과 Android 프로젝트 개발 과정을 표현한 이미지"
+        width={1024}
+        height={1536}
+        sizes="(max-width: 540px) 76vw, 270px"
+      />
+    </div>
+  );
+}
+
 export function Exhibit() {
   const [i, set] = useState(0);
   const [playing, setPlaying] = useState(true);
   const captions = [
     "AI News · Smartphone",
     "BioBats Remote · Tablet",
+    "AI-Assisted Programming · CodeX / Gemini / Claude",
     "Service Design · Planning",
   ];
   const slideCount = captions.length;
@@ -236,6 +261,8 @@ export function Exhibit() {
               />
             </div>
           ) : i === 2 ? (
+            <AiDevelopmentArt />
+          ) : i === 3 ? (
             <ServicePlanningChart />
           ) : (
             <Phone slide={i} />
