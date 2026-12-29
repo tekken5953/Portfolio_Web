@@ -1,3 +1,5 @@
+import { ProjectReader } from "../../../project-reader";
+import { ProjectFacts, NextProject } from "../../../project-detail";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { CaptureGallery } from "../../../capture-gallery";
@@ -11,7 +13,7 @@ import {
 } from "../../../sleep-manager-data";
 import { AudioFlow } from "./audio-flow";
 
-const { project, number, nextUrl, nextLabel } = getFeaturedProject("sleep-manager");
+const { project, number } = getFeaturedProject("sleep-manager");
 
 export const metadata = {
   title: project.name + " · 개발 기록",
@@ -45,8 +47,7 @@ export default function SleepManager() {
           <p>
             취침 환경에 맞춰 소리 감지 기준을 설정하고 화면이 꺼진 동안에도 기기에서 코골이 의심 구간과 음성 감지 구간 분류
           </p>
-          <small>{project.year}　/　Android Native Application</small>
-          <small>{project.status}</small>
+          <ProjectFacts project={project} />
           <div className="tags">
             {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
@@ -54,14 +55,17 @@ export default function SleepManager() {
         <CaptureGallery captures={sleepCaptures} project={project.slug} />
       </div>
       <div className="casebody">
-        <aside aria-label="수면 매니저 목차">
-          <a href="#overview">프로젝트 개요</a>
-          <a href="#architecture">오디오 분석 흐름</a>
-          <a href="#implementation">핵심 구현과 문제 해결</a>
-          <a href="#privacy">녹음 및 데이터 관리</a>
-          <a href="#validation">검증과 한계</a>
-          <a href={github + "/DreamManagerAndroid"}>GitHub ↗</a>
-        </aside>
+        <ProjectReader
+          sections={[
+            ["overview", "프로젝트 개요"],
+            ["architecture", "오디오 분석 흐름"],
+            ["implementation", "핵심 구현과 문제 해결"],
+            ["privacy", "녹음 및 데이터 관리"],
+            ["validation", "검증과 한계"],
+          ]}
+          source={github + "/DreamManagerAndroid"}
+          label="GitHub"
+        />
         <article>
           <section id="overview">
             <div className="kicker">01 / OVERVIEW</div>
@@ -87,6 +91,7 @@ export default function SleepManager() {
                   <ul className="sleep-files" aria-label="관련 Kotlin 파일">
                     {files.map((file) => <li key={file}>{file}</li>)}
                   </ul>
+                  <a className="evidence" href={github + "/DreamManagerAndroid"}>프로젝트 저장소 <ArrowUpRight size={14} /></a>
                 </details>
                 <p><strong>적용 효과</strong> {effect}</p>
               </div>
@@ -118,7 +123,7 @@ export default function SleepManager() {
               <br />잠꼬대 의심은 음성 감지에 근거한 표시로, 수면 상태 판단과 의료 진단은 분석 범위에서 제외
             </p>
           </section>
-          <Link className="back" href={nextUrl}>{nextLabel} <ArrowUpRight size={16} /></Link>
+          <NextProject slug={project.slug} />
         </article>
       </div>
     </main>

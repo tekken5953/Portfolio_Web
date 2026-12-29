@@ -1,6 +1,10 @@
+import { ProjectReader } from "../../../project-reader";
+import { ProjectFacts, NextProject, Implementation } from "../../../project-detail";
+import { CodeExcerpt } from "../../../code-excerpt";
+import { newsNotes } from "../../../project-facts";
 import Link from "next/link";
 import { CaptureGallery } from "../../../capture-gallery";
-import { BookmarkDemo, SourceExcerpt } from "../../../news-demo";
+import { BookmarkDemo } from "../../../news-demo";
 import { Diagram } from "../../../components";
 import { getFeaturedProject, github, source } from "../../../data";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -10,7 +14,7 @@ export const metadata = {
     "네이버 뉴스를 크롤링해 헤드라인과 분야별 기사 목록을 구성하는 Android 앱. 기사 수집부터 키워드 정렬, Gemini 본문 요약까지의 구현 기록",
 };
 export default function News() {
-  const { project: p, number, nextUrl, nextLabel } = getFeaturedProject("ai-news");
+  const { project: p, number } = getFeaturedProject("ai-news");
   return (
     <main id="top" className="wrap case">
       <Link className="back" href="/#projects">
@@ -26,9 +30,7 @@ export default function News() {
           </h1>
           <h2>헤드라인부터 분야별 뉴스까지 한눈에</h2>
           <p>{p.summary}</p>
-          <small>
-            {p.year}　/　{p.role}
-          </small>
+          <ProjectFacts project={p} />
           <div className="tags">
             {p.tags.map((t) => (
               <span key={t}>{t}</span>
@@ -38,12 +40,15 @@ export default function News() {
         <CaptureGallery />
       </div>
       <div className="casebody">
-        <aside>
-          <a href="#overview">프로젝트 요약</a>
-          <a href="#architecture">데이터 흐름</a>
-          <a href="#deep">구현 노트</a>
-          <a href={github + "/CrawringNewsWithAI"}>GitHub ↗</a>
-        </aside>
+        <ProjectReader
+          sections={[
+            ["overview", "프로젝트 요약"],
+            ["architecture", "데이터 흐름"],
+            ["deep", "구현 노트"],
+          ]}
+          source={github + "/CrawringNewsWithAI"}
+          label="GitHub"
+        />
         <article>
           <section id="overview">
             <div className="kicker">OVERVIEW</div>
@@ -75,27 +80,11 @@ export default function News() {
           <section id="deep">
             <div className="kicker">IMPLEMENTATION NOTES</div>
             <h2>목록 페이징 · 요약 캐시 · 삭제 취소</h2>
-            {[
-              [
-                "메모리에서 기사 15개씩 표시",
-                "Presenter가 분야별 다음 인덱스와 로딩 상태 관리. 스크롤하면 Repository가 메모리에 있는 목록에서 다음 15개 조회",
-                "data/NewsRepository.kt",
-              ],
-              [
-                "기사 URL로 요약 재사용",
-                "본문이 있을 때만 Gemini에 요약 요청. 결과는 기사 URL을 키로 Room에 저장하고, 같은 기사를 다시 열면 저장된 요약 표시",
-                "data/SummaryRepository.kt",
-              ],
-              [
-                "직전 북마크 삭제 취소",
-                "북마크는 목록에서 즉시 제거하고, 삭제한 항목은 임시 보관. Snackbar에서 실행 취소를 누르면 Presenter가 해당 북마크 복원",
-                "view/NewsScreen.kt",
-              ],
-            ].map(([title, desc, path]) => (
+            {newsNotes.map(({ path, title, code, ...note }) => (
               <div className="note" key={path}>
                 <h3>{title}</h3>
-                <p>{desc}</p>
-                {path === "data/NewsRepository.kt" && <SourceExcerpt />}
+                <Implementation {...note} />
+                {code && <CodeExcerpt file="NewsRepository.kt" lang="kotlin" code={code} />}
                 <a href={source + path}>
                   {path.split("/").pop()} <ArrowUpRight size={14} />
                 </a>
@@ -117,7 +106,7 @@ export default function News() {
               </a>
             </details>
           </section>
-          <Link className="back" href={nextUrl}>{nextLabel} <ArrowUpRight size={16} /></Link>
+          <NextProject slug={p.slug} />
         </article>
       </div>
     </main>

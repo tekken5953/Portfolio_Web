@@ -5,6 +5,11 @@ export const weatherCaptures = [
   { title: "실시간 지수", src: "/weather/detail.webp", alt: "측정 시각과 온도·습도·조도·소음 및 PM2.5·PM10·이산화탄소 측정값 목록", description: "실시간 지수 탭에서 측정 시각과 센서별 수치·단위 확인" },
 ];
 
+export const weatherWidgets = [
+  { title: "작은 위젯", src: "/weather/widget-compact.webp", width: 269, height: 268, alt: "작은 위젯에 표시된 금토동의 기온 5도와 비 아이콘, 미세먼지 좋음" },
+  { title: "넓은 위젯", src: "/weather/widget-wide.webp", width: 531, height: 270, alt: "넓은 위젯에 표시된 12시부터 14시까지의 비 예보와 기온, 습도 및 미세먼지·초미세먼지 등급" },
+];
+
 export const weatherStory = {
   widget: {
     title: "홈 화면에서 확인하는 날씨와 대기질",
@@ -31,6 +36,8 @@ export const weatherExamples = [
   {
     title: "현재 위치를 지역 조회의 출발점으로",
     shot: weatherCaptures[0],
+    purpose: "현재 위치에 맞는 지역 예보 확인",
+    flow: "위치 권한 확인 → 좌표 조회 → 해당 지역의 날씨 표시",
     description: "지역명과 현재 기온을 함께 보여 주는 첫 화면. 예시는 위치 권한 확인 후 Google Location 좌표로 지역 조회. 좌표가 없으면 (0, 0)으로 대체하지 않고 위치 확인 불가 상태 표시",
     code: `// 위치 권한 확인 후 호출하는 예시
 locationClient.getCurrentLocation(
@@ -46,6 +53,8 @@ locationClient.getCurrentLocation(
   {
     title: "실외 대기질: 농도와 등급을 구분해 읽기",
     shot: weatherCaptures[1],
+    purpose: "서로 다른 오염물질의 수치와 등급 비교",
+    flow: "오염물질 구분 → 단위별 농도 표시 → 등급 확인",
     description: "초미세먼지와 오존을 같은 카드 형식으로 비교. 예시는 오염물질별 단위와 등급을 별도로 표시하고, 등급이 없으면 임의 판정 생략",
     code: `enum class Pollutant(val label: String, val unit: String) {
     PM25("초미세먼지", "μg/m³"),

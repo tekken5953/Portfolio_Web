@@ -6,6 +6,8 @@
 
 농부와 도매상의 수주·납품을 연결하는 프로토타입. Notion 기재: 서버 1명과 협업, Android 전담.
 
+사용자 확인(2026-12-30): 필리스 인턴 재직 중 개발한 프로토타입. 기존 프로젝트 연도 2019년과 인턴 기간 2020.06~2020.08의 관계는 추가 확인 필요.
+
 ## 2. 기술 스택과 적용 위치
 
 Java, Android Fragment·RecyclerView, Retrofit 2, Gson, OkHttp 로깅 인터셉터. MySQL은 Notion의 서버측 기술이며 Android 내부 DB가 아니다.

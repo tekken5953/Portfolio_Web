@@ -1,10 +1,13 @@
+import { ProjectReader } from "../../../project-reader";
+import { ProjectFacts, NextProject, Implementation } from "../../../project-detail";
+import { CodeExcerpt } from "../../../code-excerpt";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getFeaturedProject } from "../../../data";
 import { controllerExcerpts, controllerFlow, controllerScreens, controllerStory } from "../../../controller-data";
 import { CaptureGallery } from "../../../capture-gallery";
 
-const { project, number, nextUrl, nextLabel } = getFeaturedProject("bluetooth-controller");
+const { project, number } = getFeaturedProject("bluetooth-controller");
 export const metadata = { title: project.name + " · 개발 기록", description: project.summary };
 
 export default function BluetoothController() {
@@ -17,19 +20,22 @@ export default function BluetoothController() {
           <h1>{project.en}</h1>
           <h2>{project.name}</h2>
           <p>{project.summary}</p>
-          <small>{project.year}　/　{project.role}</small>
+          <ProjectFacts project={project} />
           <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         </div>
         <CaptureGallery captures={controllerScreens} project="controller" />
       </div>
       <div className="casebody">
-        <aside aria-label="컨트롤러 프로젝트 목차">
-          <a href="#role">팀 구성과 담당 업무</a>
-          <a href="#contract">통신 프로토콜 설계</a>
-          <a href="#communication">ESP32 연동과 개발 가이드</a>
-          <a href="#guide">블루투스 프로토콜 구현</a>
-          <a href={controllerStory.source}>Notion 프로젝트 ↗</a>
-        </aside>
+        <ProjectReader
+          sections={[
+            ["role", "팀 구성과 담당 업무"],
+            ["contract", "통신 프로토콜 설계"],
+            ["communication", "ESP32 연동과 개발 가이드"],
+            ["guide", "블루투스 프로토콜 구현"],
+          ]}
+          source={controllerStory.source}
+          label="Notion 프로젝트"
+        />
         <article>
           <section id="role">
             <div className="kicker">CONTRIBUTION</div>
@@ -56,19 +62,22 @@ export default function BluetoothController() {
             {controllerStory.notes.map(([title, body]) => (
               <div className="note" key={title}><h3>{title}</h3><p>{body}</p></div>
             ))}
+            <a className="back" href={controllerStory.source}>컨트롤러 프로젝트 설명 <ArrowUpRight size={14} /></a>
           </section>
           <section id="guide">
             <div className="kicker">KOTLIN / BLUETOOTH CLASSIC</div>
             <h2>블루투스 프로토콜 구현</h2>
             {controllerExcerpts.map(example => (
               <div className="note" key={example.title}>
-                <h3>{example.title}</h3><p>{example.body}</p>
-                <div className="excerpt"><pre tabIndex={0} aria-label={example.title}><code>{example.code}</code></pre></div>
+                <h3>{example.title}</h3>
+                <Implementation {...example} />
+                <CodeExcerpt file="biobat.md · Kotlin" lang="kotlin" code={example.code} />
                 <a href={example.source}>GitHub 가이드 원문 <ArrowUpRight size={14} /></a>
               </div>
             ))}
           </section>
-          <Link className="back" href={nextUrl}>{nextLabel} <ArrowUpRight size={16} /></Link>
+          <Link className="back" href="/#archive">다른 프로젝트 보기 <ArrowUpRight size={16} /></Link>
+          <NextProject slug={project.slug} />
         </article>
       </div>
     </main>

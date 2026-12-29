@@ -26,30 +26,44 @@ import {
   Shuffle,
   BookmarkCheck,
   Sparkles,
+  Copy,
 } from "lucide-react";
 import { Droid, Terrain } from "./device";
 import { controllerScreens } from "./controller-data";
-import { github, projects, source, stages, newsCaptures, sleepCover, techBlog } from "./data";
-const nav = ["Projects", "About", "Experience", "Skills", "Contact"];
+import { sleepCaptures } from "./sleep-manager-data";
+import { skillCases } from "./competency-data";
+import { CaptureLink } from "./capture-viewer";
+import type { movieCaptures } from "./archive-data";
+import { github, projects, source, stages, newsCaptures, sleepCover, techBlog, heroSlides } from "./data";
+const nav = ["Projects", "Experience", "Skills", "Archive", "About", "Contact"];
 function Header() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, toggle] = useState(false);
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const ob = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "0px 0px -55% 0px" },
-    );
-    document
-      .querySelectorAll("main section[id],footer[id]")
-      .forEach((el) => ob.observe(el));
-    return () => ob.disconnect();
+    const sections = nav.map(label => document.getElementById(label.toLowerCase()));
+    const update = () => {
+      setScrolled(window.scrollY > 60);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const boundary = Math.max(110, window.innerHeight * 0.3);
+      const current = sections.findLast(section => section && section.getBoundingClientRect().top <= boundary);
+      setActive(atBottom ? "contact" : current?.id ?? (pathname.startsWith("/projects/") ? "projects" : ""));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [pathname]);
   return (
-    <header>
+    <header className={scrolled ? "scrolled" : ""}>
       <div className="bar">
         <Link className="word" href="/" aria-label="이재영 홈">
           <span className="brand-icon">
@@ -62,6 +76,7 @@ function Header() {
             <a
               key={n}
               className={active === n.toLowerCase() ? "current" : ""}
+              aria-current={active === n.toLowerCase() ? "location" : undefined}
               href={"/#" + n.toLowerCase()}
               onClick={() => toggle(false)}
             >
@@ -97,13 +112,19 @@ function Header() {
 }
 export function Shell() {
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="system">
+    <ThemeProvider attribute="data-theme" defaultTheme="dark">
       <Header />
     </ThemeProvider>
   );
 }
 export function Footer() {
   const pathname = usePathname();
+  const [copyStatus, setCopyStatus] = useState("");
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timer = window.setTimeout(() => setCopyStatus(""), 3500);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
   return (
     <footer id="contact">
       <div className="wrap">
@@ -111,10 +132,21 @@ export function Footer() {
           Contact<span>.</span>
         </h2>
         <div className="contact-links" aria-label="연락처">
-          <a href="mailto:dlwodud5953@gmail.com">
-            <small>Email</small>
-            <span>dlwodud5953@gmail.com</span>
-          </a>
+          <div className="email-contact">
+            <a href="mailto:dlwodud5953@gmail.com">
+              <small>Email</small>
+              <span>dlwodud5953@gmail.com</span>
+            </a>
+            <button type="button" aria-label="이메일 주소 복사" onClick={async () => {
+              try {
+                await navigator.clipboard.writeText("dlwodud5953@gmail.com");
+                setCopyStatus("이메일 주소 복사 완료");
+              } catch {
+                setCopyStatus("복사 실패 · 이메일 주소 직접 선택");
+              }
+            }}><Copy size={16} aria-hidden="true" /> 복사</button>
+            <span className="copy-status" role="status">{copyStatus}</span>
+          </div>
           <a href="tel:010-4180-5953">
             <small>Phone</small>
             <span>010-4180-5953</span>
@@ -186,7 +218,7 @@ export function Phone({ slide = 0 }: { slide?: number }) {
     </div>
   );
 }
-function ServicePlanningChart() {
+export function ServicePlanningChart() {
   const stages = [
     { icon: Users, tone: "problem" },
     { icon: Utensils, tone: "plan" },
@@ -216,7 +248,7 @@ function ServicePlanningChart() {
   );
 }
 
-function AiDevelopmentArt() {
+export function AiDevelopmentArt() {
   return (
     <div className="ai-development-art">
       <Image
@@ -233,14 +265,17 @@ function AiDevelopmentArt() {
 export function Exhibit() {
   const [i, set] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const captions = [
-    "Sleep Manager · Smartphone",
-    "AI News · Smartphone",
-    "BioBats Remote · Tablet",
-    "AI-Assisted Programming · CodeX / Gemini / Claude",
-    "Service Design · Planning",
-  ];
-  const slideCount = captions.length;
+  const slideCount = heroSlides.length;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => {
+      if (preference.matches) setPlaying(false);
+    };
+    syncPreference();
+    preference.addEventListener("change", syncPreference);
+    return () => preference.removeEventListener("change", syncPreference);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -272,10 +307,6 @@ export function Exhibit() {
                 sizes="(max-width: 540px) 76vw, 400px"
               />
             </div>
-          ) : i === 3 ? (
-            <AiDevelopmentArt />
-          ) : i === 4 ? (
-            <ServicePlanningChart />
           ) : (
             <Phone slide={i} />
           )}
@@ -283,9 +314,12 @@ export function Exhibit() {
         <span className="axis">X ─── Y</span>
       </div>
       <figcaption>
-        <span aria-live={playing ? "off" : "polite"}>
-          <i /> {captions[i]}
-        </span>
+        <div className="exhibit-project" aria-live={playing ? "off" : "polite"}>
+          <Link href={heroSlides[i].url} onFocus={() => setPlaying(false)}>
+            {heroSlides[i].title} <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+          <span>{heroSlides[i].description}</span>
+        </div>
         <div>
           <button type="button" aria-label="이전 화면" onClick={() => moveSlide(-1)}>
             <ChevronLeft size={16} />
@@ -303,22 +337,7 @@ export function Exhibit() {
   );
 }
 
-export function MoviePlayerGifs() {
-  const clips = [
-    {
-      src: "/movie-player/movie-list.gif",
-      title: "영상 목록 화면",
-      alt: "Movie Player 영상 목록에서 Big Buck Bunny를 선택하는 GIF",
-      description: "포스터와 제목이 있는 영상 목록에서 재생할 항목 선택",
-    },
-    {
-      src: "/movie-player/movie-player.gif",
-      title: "영상 재생 화면",
-      alt: "Movie Player에서 영상이 재생되는 GIF",
-      description: "재생 화면과 영상 컨트롤 확인",
-    },
-  ];
-
+export function MoviePlayerGifs({ captures }: { captures: typeof movieCaptures }) {
   return (
     <section className="movie-gifs" aria-labelledby="movie-gifs-title">
       <div className="kicker"><i /> APPLICATION SHOWCASE</div>
@@ -327,10 +346,12 @@ export function MoviePlayerGifs() {
         <small>Movie Player App · 실제 프로젝트 GIF</small>
       </div>
       <div className="movie-gifs-grid">
-        {clips.map((clip) => (
+        {captures.map((clip, index) => "description" in clip && (
           <figure key={clip.src}>
             <div className="movie-gif-frame">
-              <Image src={clip.src} alt={clip.alt} width={320} height={568} unoptimized />
+              <CaptureLink captures={captures} index={index}>
+                <Image src={clip.src} alt={clip.alt} width={320} height={568} unoptimized />
+              </CaptureLink>
             </div>
             <figcaption>
               <strong>{clip.title}</strong>
@@ -345,7 +366,7 @@ export function MoviePlayerGifs() {
 
 const projectArt = {
   "sleep-manager": { icon: Moon, category: "ANALYSIS" },
-  "ai-news": { icon: Layers, category: "PROCESS" },
+  "ai-news": { icon: Layers, category: "ARTICLE SUMMARY" },
   weather: { icon: Radio, category: "OBSERVATION" },
   "bluetooth-controller": { icon: Code2, category: "CONTROL" },
 };
@@ -371,21 +392,30 @@ export function Art({ i }: { i: number }) {
             alt={newsCaptures[2].alt}
             width={880}
             height={1907}
-            sizes="220px"
+            sizes="(max-width: 740px) 74vw, (max-width: 1400px) 34vw, 450px"
           />
         ) : project.slug === "weather" ? (
-          <Image className="weather-cover" src="/weather/cover.webp" alt="에어시그널 날씨 앱 소개 이미지와 주간·야간 화면" width={1024} height={500} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 46vw, 630px" />
+          <>
+            <Image className="weather-cover" src="/weather/cover.webp" alt="에어시그널 날씨 앱 주간·야간 화면" width={1024} height={500} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 46vw, 630px" />
+            <div className="weather-widgets">
+              <Image src="/weather/widget-compact.webp" alt="기온과 미세먼지 위젯" width={269} height={268} sizes="100px" />
+              <Image src="/weather/widget-wide.webp" alt="시간별 예보와 습도, 미세먼지 위젯" width={531} height={270} sizes="200px" />
+            </div>
+          </>
         ) : project.slug === "bluetooth-controller" ? (
-          <Image className="weather-cover" src="/controller/pump.webp" alt="BioBats Remote 장치의 펌프 제어 화면" width={1024} height={600} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 46vw, 630px" />
+          <Image src={controllerScreens[0].src} alt={controllerScreens[0].alt} width={controllerScreens[0].width} height={controllerScreens[0].height} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 53vw, 720px" />
         ) : project.slug === "sleep-manager" ? (
-          <Image
-            className="sleep-cover"
-            src={sleepCover.src}
-            alt={sleepCover.alt}
-            width={sleepCover.width}
-            height={sleepCover.height}
-            sizes="140px"
-          />
+          [sleepCaptures[2], sleepCover, sleepCaptures[3]].map((shot) => (
+            <Image
+              key={shot.src}
+              className="sleep-cover"
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              sizes="(max-width: 740px) 27vw, 175px"
+            />
+          ))
         ) : null}
       </div>
       <Icon className="corner" size={16} />
@@ -448,39 +478,24 @@ export function Diagram() {
   );
 }
 export function Skills() {
-  const skills = [
-    "Kotlin",
-    "Jetpack Compose",
-    "BLE",
-    "Bluetooth Classic",
-    "MQTT",
-    "YAMNet",
-    "AudioRecord",
-  ];
-  const skillDescriptions: Record<string, string> = {
-    "Bluetooth Classic": "RFCOMM 소켓으로 ESP32 장비와 연결하고 상태 수신·제어 명령 송신 처리",
-    MQTT: "장비 메시지의 발행·구독 규격을 설계하고 앱과 펌웨어 사이의 상태 동기화 처리",
-    YAMNet: "기기에 내장한 공개 모델로 코골이 의심 구간과 음성 감지 구간 분류",
-    AudioRecord: "마이크 입력을 100ms 단위로 읽어 실시간 음량 그래프와 소리 감지에 활용",
-  };
-  const [tag, set] = useState(skills[0]);
+  const [tag, set] = useState(skillCases[0].skill);
+  const selected = skillCases.find(item => item.skill === tag)!;
   return (
     <div>
       <div className="chips">
-        {skills.map((s) => (
+        {skillCases.map(({ skill: s }) => (
           <button aria-pressed={s === tag} key={s} onClick={() => set(s)}>
             {s}
           </button>
         ))}
       </div>
-      <div aria-live="polite">
-        {projects
-          .filter((p) => p.tags.includes(tag))
-          .map((p) => (
-            <p key={p.slug}>
-              <a href={p.url}>{p.name} ↗</a> — {skillDescriptions[tag] ?? p.summary}
-            </p>
-          ))}
+      <div className="skill-cases" aria-live="polite">
+        {selected.examples.map(example => (
+          <Link className="skill-case" key={example.href} href={example.href}>
+            <span><strong>{example.project}</strong><span>{example.text}</span></span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        ))}
       </div>
     </div>
   );

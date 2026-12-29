@@ -1,0 +1,161 @@
+.casehero > div,
+.casebody > article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.casebody {
+  grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr);
+}
+.project-facts {
+  padding: 14px 0;
+  margin: 22px 0;
+  border-block: 1px solid var(--line);
+}
+.project-facts > div,
+.implementation > div {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.implementation > div { grid-template-columns: 3em minmax(0, 1fr); }
+.project-facts dt,
+.implementation dt {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.project-facts dd,
+.implementation dd { margin: 0; }
+.evidence { color: var(--accent); }
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 3px;
+  border: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+  z-index: 12;
+}
+.reading-progress::-webkit-progress-bar { background: transparent; }
+.reading-progress::-webkit-progress-value { background: var(--accent); }
+.reading-progress::-moz-progress-bar { background: var(--accent); }
+.toc-toggle { display: none; }
+#project-sections {
+  display: grid;
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+  padding: 5px;
+}
+#project-sections a {
+  color: var(--muted);
+  padding: 12px;
+  border-left: 2px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#project-sections a:last-child { border-left-color: transparent; }
+#project-sections a:is([aria-current], :hover, :focus-visible) {
+  color: var(--accent);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font-weight: 650;
+}
+.case .excerpt > div {
+  gap: 8px;
+  padding: 0;
+  flex-wrap: wrap;
+  color: #edf1fa;
+  min-height: 46px;
+}
+.excerpt button { color: #a1f6bb; min-height: 44px; }
+.excerpt button:focus-visible,
+.excerpt pre:focus-visible { outline: 2px solid #a1f6bb; outline-offset: -2px; }
+.excerpt pre {
+  counter-reset: line;
+  overflow-wrap: normal;
+  margin: 0;
+  padding: 14px 0;
+  max-height: 29rem;
+}
+.excerpt pre code { margin: 0; }
+.code-line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  text-align: right;
+  color: #98a5ae;
+  margin-right: 16px;
+  user-select: none;
+}
+.next-project {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+}
+.next-project img {
+  object-fit: contain;
+  background: #172139;
+  border-radius: 6px;
+}
+.next-project svg { flex: none; margin-left: auto; }
+.next-project small { color: var(--accent); font-weight: 650; }
+.next-project h3 { margin: 8px 0; font-size: 24px; }
+.next-project p { margin: 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 1000px) {
+  .casehero h1 { font-size: clamp(42px, 7vw, 70px); }
+  .casebody { gap: 24px; }
+  .case .archive-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-flow span { display: none; }
+}
+@media (max-width: 740px) {
+  .casehero h1 { font-size: clamp(48px, 14vw, 76px); }
+  .casebody { display: block; }
+  .casebody aside {
+    display: block;
+    position: sticky;
+    top: 59px;
+    z-index: 5;
+    margin-bottom: 32px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .casebody section { scroll-margin-top: 36px; }
+  .toc-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    min-height: 50px;
+    font-weight: 650;
+    font-size: 14px;
+    padding: 0;
+  }
+  .toc-toggle span { color: var(--accent); }
+  .toc-toggle svg { margin-left: auto; }
+  .toc-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .toc-toggle[aria-expanded="false"] + #project-sections { display: none; }
+  #project-sections {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 20px #0001;
+  }
+  .next-project { gap: 14px; }
+  .next-project img { width: 72px; height: 92px; }
+  .next-project h3 { font-size: 20px; }
+  .next-project p { font-size: 13px; }
+  .case .archive-flow { padding: 12px; }
+  .case .archive-flow strong { overflow-wrap: anywhere; }
+}

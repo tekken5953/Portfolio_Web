@@ -24,12 +24,16 @@ export const controllerExcerpts = [
   {
     title: "하나의 연결에서 읽기와 쓰기 분리",
     body: "연결된 BluetoothSocket에서 입력·출력 스트림을 각각 확보해 장비 상태를 읽는 경로와 앱 요청을 보내는 경로 구분",
+    purpose: "장비 상태 수신과 사용자 요청 송신 구분",
+    flow: "RFCOMM 연결 → 스트림 확보 → 상태 수신 또는 모드 변경 요청",
     code: "mInputStream = mBluetoothSocket.inputStream\nmOutputStream = mBluetoothSocket.outputStream",
     source: guide + "#L133-L134",
   },
   {
     title: "프로토콜 값을 코드에서 다루는 방식",
     body: "장치 식별자를 숫자만으로 다루지 않고 바이트 값과 문자열 키를 같은 열거형 항목에 묶어 표현",
+    purpose: "펌웨어와 앱 사이의 장치 식별 기준 통일",
+    flow: "장치 식별 바이트 → Device 항목 → 문자열 키",
     code: "enum class Device(val byte: Byte, val key: String) {",
     source: guide + "#L272",
   },

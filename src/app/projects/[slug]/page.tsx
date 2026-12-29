@@ -1,8 +1,12 @@
+import { ProjectReader } from "../../../project-reader";
+import { ProjectFacts, NextProject, Implementation } from "../../../project-detail";
+import { CodeExcerpt } from "../../../code-excerpt";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { archiveProjects, getArchiveProject } from "../../../archive-data";
+import { archiveProjects, getArchiveProject, movieCaptures } from "../../../archive-data";
+import { CaptureLink } from "../../../capture-viewer";
 import { MoviePlayerGifs } from "../../../components";
 import { CaptureGallery } from "../../../capture-gallery";
 
@@ -32,7 +36,7 @@ export default async function ArchiveProjectPage({ params }: { params: Promise<{
           <h1>{project.en}<span>.</span></h1>
           <h2>{project.name}</h2>
           <p>{project.summary}</p>
-          <small>{project.year}　/　{project.role}</small>
+          <ProjectFacts project={project} />
           <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
         {project.screenshots ? (
@@ -42,27 +46,32 @@ export default async function ArchiveProjectPage({ params }: { params: Promise<{
           />
         ) : project.image ? (
           <figure className="archive-visual archive-photo">
-            <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} priority />
+            <CaptureLink captures={movieCaptures} index={0}>
+              <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} priority />
+            </CaptureLink>
             <figcaption>NOTION / PROJECT IMAGE</figcaption>
           </figure>
         ) : (
           <ArchiveVisual project={project} />
         )}
       </div>
-      {project.slug === "movie-player" && <MoviePlayerGifs />}
+      {project.slug === "movie-player" && <MoviePlayerGifs captures={movieCaptures} />}
       <div className="casebody">
-        <aside aria-label={`${project.name} 프로젝트 목차`}>
-          <a href="#overview">프로젝트 요약</a>
-          <a href="#flow">동작 흐름</a>
-          <a href="#deep">핵심 구현</a>
-          <a href="#limits">확인 범위와 개선</a>
-          <a href={project.notion}>Notion 프로젝트 ↗</a>
-        </aside>
+        <ProjectReader
+          sections={[
+            ["overview", "프로젝트 요약"],
+            ["flow", "동작 흐름"],
+            ["deep", "핵심 구현"],
+            ...(project.limitation ? [["limits", "확인 범위와 개선"] as [string, string]] : []),
+          ]}
+          source={project.notion}
+          label="Notion 프로젝트"
+        />
         <article>
           <section id="overview">
             <div className="kicker">OVERVIEW</div>
             <h2>{project.overview}</h2>
-            <p>프로젝트 분석 문서와 공개 소스에서 확인된 범위만 정리한 개발 기록. 공개 이미지 자료가 없는 프로젝트는 별도 시각 패널로 구분</p>
+            <p>{project.context}</p>
           </section>
           <section id="flow">
             <div className="kicker">DATA FLOW</div>
@@ -75,9 +84,9 @@ export default async function ArchiveProjectPage({ params }: { params: Promise<{
             {project.notes.map((note) => (
               <div className="note" key={note.title}>
                 <h3>{note.title}</h3>
-                <p>{note.body}</p>
-                {note.code && <div className="excerpt"><div><span>{note.sourceLabel}</span><small>CODE REFERENCE</small></div><pre tabIndex={0}><code>{note.code}</code></pre></div>}
-                <a href={note.source ?? project.source}>{note.sourceLabel} 원본 보기 <ArrowUpRight size={14} /></a>
+                <Implementation {...note} />
+                {note.code && <CodeExcerpt file={note.sourceLabel} lang="java" code={note.code} />}
+                <a href={note.source ?? project.source}>{note.sourceLabel} <ArrowUpRight size={14} /></a>
               </div>
             ))}
           </section>
@@ -92,6 +101,7 @@ export default async function ArchiveProjectPage({ params }: { params: Promise<{
             <a className="back" href={project.source}>GitHub 원본 코드 <ArrowUpRight size={16} /></a>
             <Link className="back" href="/#archive">다른 프로젝트 보기 <ArrowUpRight size={16} /></Link>
           </div>
+          <NextProject slug={project.slug} />
         </article>
       </div>
     </main>

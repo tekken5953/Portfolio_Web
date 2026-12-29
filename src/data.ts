@@ -1,5 +1,10 @@
 export const github = "https://github.com/tekken5953";
 export const techBlog = "https://tekken5953.tistory.com/";
+export const heroSlides = [
+  { slug: "sleep-manager", title: "수면 매니저", description: "취침 중 소리 감지와 녹음 기록", url: "/projects/sleep-manager" },
+  { slug: "ai-news", title: "AI 뉴스 큐레이션", description: "관심 뉴스 탐색과 기사 요약", url: "/projects/ai-news" },
+  { slug: "bluetooth-controller", title: "바이오 에어로졸 장치 컨트롤러", description: "Bluetooth 기반 장치 제어와 상태 확인", url: "/projects/bluetooth-controller" },
+];
 export const source =
   github +
   "/CrawringNewsWithAI/blob/3d756516bb747161571767a3038f9f27e118086a/app/src/main/java/com/example/newswithai/";
@@ -9,6 +14,7 @@ export const projects = [
     name: "수면 매니저",
     en: "Sleep Manager",
     year: "2026",
+    role: "Android 앱 개발",
     status: "개발 및 실기기 검증 진행 중",
     aiAssisted: true,
     summary:
@@ -22,6 +28,7 @@ export const projects = [
     en: "AI News",
     year: "2026",
     role: "개인 프로젝트 · 1인 개발",
+    featuredSummary: "네이버 뉴스 목록에서 Gemini로 기사 본문을 세 줄로 요약해 바로 확인",
     summary: "네이버 뉴스를 크롤링해 헤드라인과 분야별 기사 목록을 한곳에 모으는 Android 앱",
     tags: ["Kotlin", "Jetpack Compose", "Gemini API"],
     url: "/projects/ai-news",
@@ -53,12 +60,9 @@ export const projects = [
 export function getFeaturedProject(slug: (typeof projects)[number]["slug"]) {
   const index = projects.findIndex((project) => project.slug === slug);
   if (index < 0) throw new Error(`대표 프로젝트를 찾을 수 없음: ${slug}`);
-  const next = projects[index + 1];
   return {
     project: projects[index],
     number: String(index + 1).padStart(2, "0"),
-    nextUrl: next?.url ?? "/#archive",
-    nextLabel: next ? `다음 프로젝트 · ${next.name}` : "다른 프로젝트 보기",
   };
 }
 
