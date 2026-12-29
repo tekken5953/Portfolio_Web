@@ -85,7 +85,7 @@ export default function Home() {
             <a href={p.url} className="feature" key={p.slug}>
               <Art i={i} />
               <small>
-                {p.year}　/　{p.role}
+                {p.year}　/　{p.status ?? p.role}
               </small>
               <h3>
                 {p.name} <ArrowUpRight size={19} />

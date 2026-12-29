@@ -5,7 +5,19 @@ export const source =
   "/CrawringNewsWithAI/blob/3d756516bb747161571767a3038f9f27e118086a/app/src/main/java/com/example/newswithai/";
 export const projects = [
   {
-    slug: "ai-news",
+    slug: "sleep-manager" as const,
+    name: "수면 매니저",
+    en: "Sleep Manager",
+    year: "2026",
+    status: "개발 및 실기기 검증 진행 중",
+    aiAssisted: true,
+    summary:
+      "취침 중 주변 소리를 기기에서 분석하고 코골이 의심 구간과 녹음 통계를 기록하는 Android 앱",
+    tags: ["Kotlin", "Jetpack Compose", "YAMNet", "AudioRecord"],
+    url: "/projects/sleep-manager",
+  },
+  {
+    slug: "ai-news" as const,
     name: "AI 뉴스 큐레이션",
     en: "AI News",
     year: "2026",
@@ -15,7 +27,7 @@ export const projects = [
     url: "/projects/ai-news",
   },
   {
-    slug: "weather",
+    slug: "weather" as const,
     name: "한눈에 보는 날씨 앱",
     en: "Weather",
     year: "2023.06 — 2024.04",
@@ -26,7 +38,7 @@ export const projects = [
     url: "/projects/weather",
   },
   {
-    slug: "bluetooth-controller",
+    slug: "bluetooth-controller" as const,
     name: "바이오 에어로졸 장치 컨트롤러",
     en: "BioBats Remote",
     year: "2024",
@@ -37,6 +49,25 @@ export const projects = [
     url: "/projects/bluetooth-controller",
   },
 ];
+
+export function getFeaturedProject(slug: (typeof projects)[number]["slug"]) {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index < 0) throw new Error(`대표 프로젝트를 찾을 수 없음: ${slug}`);
+  const next = projects[index + 1];
+  return {
+    project: projects[index],
+    number: String(index + 1).padStart(2, "0"),
+    nextUrl: next?.url ?? "/#archive",
+    nextLabel: next ? `다음 프로젝트 · ${next.name}` : "다른 프로젝트 보기",
+  };
+}
+
+export const sleepCover = {
+  src: "/sleep-manager/home.webp",
+  alt: "달과 별 일러스트 아래에 감지 기준과 녹음 시작, 환경 설정, 녹음 기록 버튼이 있는 메인 화면",
+  width: 1080,
+  height: 2340,
+};
 export const archive = [
   ["2023", "Movie Player", "재생 위치 저장과 복원", "movie-player"],
   [

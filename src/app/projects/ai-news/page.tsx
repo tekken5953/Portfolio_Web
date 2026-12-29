@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CaptureGallery } from "../../../capture-gallery";
 import { BookmarkDemo, SourceExcerpt } from "../../../news-demo";
 import { Diagram } from "../../../components";
-import { projects, github, source } from "../../../data";
+import { getFeaturedProject, github, source } from "../../../data";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 export const metadata = {
   title: "AI 뉴스 큐레이션 · 개발 기록",
@@ -10,7 +10,7 @@ export const metadata = {
     "네이버 뉴스를 크롤링해 헤드라인과 분야별 기사 목록을 구성하는 Android 앱. 기사 수집부터 키워드 정렬, Gemini 본문 요약까지의 구현 기록",
 };
 export default function News() {
-  const p = projects[0];
+  const { project: p, number, nextUrl, nextLabel } = getFeaturedProject("ai-news");
   return (
     <main id="top" className="wrap case">
       <Link className="back" href="/#projects">
@@ -19,7 +19,7 @@ export default function News() {
       <div className="casehero">
         <div>
           <div className="kicker">
-            <i /> ANDROID CASE STUDY / 01
+            <i /> ANDROID CASE STUDY / {number}
           </div>
           <h1>
             AI News<span>.</span>
@@ -117,7 +117,7 @@ export default function News() {
               </a>
             </details>
           </section>
-          <Link className="back" href={projects[1].url}>다음 프로젝트 · {projects[1].name}<ArrowUpRight size={16} /></Link>
+          <Link className="back" href={nextUrl}>{nextLabel} <ArrowUpRight size={16} /></Link>
         </article>
       </div>
     </main>

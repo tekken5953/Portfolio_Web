@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects } from "../../../data";
+import { getFeaturedProject } from "../../../data";
 import { controllerExcerpts, controllerFlow, controllerScreens, controllerStory } from "../../../controller-data";
 import { CaptureGallery } from "../../../capture-gallery";
 
-const project = projects[2];
+const { project, number, nextUrl, nextLabel } = getFeaturedProject("bluetooth-controller");
 export const metadata = { title: project.name + " · 개발 기록", description: project.summary };
 
 export default function BluetoothController() {
@@ -13,7 +13,7 @@ export default function BluetoothController() {
       <Link className="back" href="/#projects"><ArrowLeft size={16} /> 대표 프로젝트</Link>
       <div className="casehero">
         <div>
-          <div className="kicker"><i /> ANDROID CASE STUDY / 03</div>
+          <div className="kicker"><i /> ANDROID CASE STUDY / {number}</div>
           <h1>{project.en}</h1>
           <h2>{project.name}</h2>
           <p>{project.summary}</p>
@@ -68,7 +68,7 @@ export default function BluetoothController() {
               </div>
             ))}
           </section>
-          <Link className="back" href="/#archive">다른 프로젝트 보기 <ArrowUpRight size={16} /></Link>
+          <Link className="back" href={nextUrl}>{nextLabel} <ArrowUpRight size={16} /></Link>
         </article>
       </div>
     </main>

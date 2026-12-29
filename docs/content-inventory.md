@@ -1,9 +1,10 @@
 # Phase 1 · 콘텐츠 인벤토리
 
-[공개 Notion 포트폴리오](https://jaey-portfolio.notion.site/206c29fe84814adc81cc953905d611ea)의 주요 프로젝트 목록과 8개 상세 페이지를 [명세](../PORTFOLIO_SPEC.md)와 대조했다. 아래 순서는 대표 3개와 일반 5개다. 공개 Android 저장소 6개와 AI News 서버 1개의 기본 브랜치 소스를 읽고 문서의 코드 링크를 커밋에 고정했다. 저장소 주인의 다른 프로젝트는 포함하지 않았다.
+[공개 Notion 포트폴리오](https://jaey-portfolio.notion.site/206c29fe84814adc81cc953905d611ea)의 주요 프로젝트 목록과 8개 상세 페이지를 [명세](../PORTFOLIO_SPEC.md)와 대조했다. 최초 분석에서는 공개 Android 저장소 6개와 AI News 서버 1개의 기본 브랜치 소스를 읽고 문서의 코드 링크를 커밋에 고정했다. 2026-12-29 사용자 요청으로 수면 매니저를 추가해 현재 대표 4개와 일반 5개다.
 
 | 프로젝트 | 기술 설명의 중심 | 근거 수준 |
 |---|---|---|
+| [수면 매니저](project-analysis/sleep-manager.md) | 취침 환경 보정과 기기 내 소리 분류, 유효 녹음 시간 기반 통계 | 사용자 지정 Android 소스·검증 기록·실제 화면 4장 |
 | [AI 기반 맞춤형 뉴스 큐레이션 앱](project-analysis/ai-news.md) | 기사 수집·로컬 페이징과 AI 요약의 경계 | Notion + 고정 커밋의 소스 |
 | [한눈에 보는 날씨 앱](project-analysis/weather.md) | 실외 예보와 실내 공기질을 한 화면에 담는 방식 | 공개 Notion 서술. 내부 구현·수치 미검증 |
 | [바이오 에어로졸 진단 장치 블루투스 컨트롤러](project-analysis/bluetooth-controller.md) | Classic 제어와 실시간 진행 상태 | 공개 Notion 서술. 내부 구현·수치 미검증 |

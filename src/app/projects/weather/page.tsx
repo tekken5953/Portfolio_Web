@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects } from "../../../data";
+import { getFeaturedProject } from "../../../data";
 import { weatherCaptures, weatherExamples, weatherStory } from "../../../weather-data";
 import { CaptureGallery } from "../../../capture-gallery";
 
-const project = projects[1];
+const { project, number, nextUrl, nextLabel } = getFeaturedProject("weather");
 export const metadata = { title: project.name + " · 개발 기록", description: project.summary };
 
 export default function Weather() {
@@ -14,7 +14,7 @@ export default function Weather() {
       <Link className="back" href="/#projects"><ArrowLeft size={16} /> 대표 프로젝트</Link>
       <div className="casehero">
         <div>
-          <div className="kicker"><i /> ANDROID CASE STUDY / 02</div>
+          <div className="kicker"><i /> ANDROID CASE STUDY / {number}</div>
           <h1>{project.en}<span>.</span></h1>
           <h2>{project.name}</h2>
           <p>{project.summary}</p>
@@ -81,7 +81,7 @@ export default function Weather() {
               </div>
             ))}
           </section>
-          <a className="back" href={projects[2].url}>다음 프로젝트 · {projects[2].name}<ArrowUpRight size={16} /></a>
+          <Link className="back" href={nextUrl}>{nextLabel} <ArrowUpRight size={16} /></Link>
         </article>
       </div>
     </main>

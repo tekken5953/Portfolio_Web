@@ -25,10 +25,11 @@ import {
   Utensils,
   Shuffle,
   BookmarkCheck,
+  Sparkles,
 } from "lucide-react";
 import { Droid, Terrain } from "./device";
 import { controllerScreens } from "./controller-data";
-import { github, projects, source, stages, newsCaptures, techBlog } from "./data";
+import { github, projects, source, stages, newsCaptures, sleepCover, techBlog } from "./data";
 const nav = ["Projects", "About", "Experience", "Skills", "Contact"];
 function Header() {
   const pathname = usePathname();
@@ -102,6 +103,7 @@ export function Shell() {
   );
 }
 export function Footer() {
+  const pathname = usePathname();
   return (
     <footer id="contact">
       <div className="wrap">
@@ -126,23 +128,32 @@ export function Footer() {
             <ArrowUp size={18} />
           </a>
         </div>
+        {pathname === "/" && (
+          <p className="site-credit">
+            <Sparkles size={14} aria-hidden="true" />
+            AI를 활용해 개발한 포트폴리오 웹사이트
+          </p>
+        )}
       </div>
     </footer>
   );
 }
 export function Phone({ slide = 0 }: { slide?: number }) {
+  const capture = slide === 0
+    ? sleepCover
+    : slide === 1 ? { ...newsCaptures[0], width: 880, height: 1907 } : null;
   return (
-    <div className="phone">
+    <div className={slide === 0 ? "phone sleep-phone" : "phone"}>
       <div className="screen">
         <div className="camera" />
-        {slide === 0 ? (
+        {capture ? (
           <Image
             sizes="158px"
-            width={880}
-            height={1907}
+            width={capture.width}
+            height={capture.height}
             className="actual"
-            src={newsCaptures[0].src}
-            alt={newsCaptures[0].alt}
+            src={capture.src}
+            alt={capture.alt}
           />
         ) : (
           <>
@@ -223,6 +234,7 @@ export function Exhibit() {
   const [i, set] = useState(0);
   const [playing, setPlaying] = useState(true);
   const captions = [
+    "Sleep Manager · Smartphone",
     "AI News · Smartphone",
     "BioBats Remote · Tablet",
     "AI-Assisted Programming · CodeX / Gemini / Claude",
@@ -250,7 +262,7 @@ export function Exhibit() {
         <div className="callout c1">DISPLAY</div>
         <div className="callout c2">NATIVE OS</div>
         <div className="phoneposition" key={i}>
-          {i === 1 ? (
+          {i === 2 ? (
             <div className="exhibit-tablet">
               <Image
                 src={controllerScreens[0].src}
@@ -260,9 +272,9 @@ export function Exhibit() {
                 sizes="(max-width: 540px) 76vw, 400px"
               />
             </div>
-          ) : i === 2 ? (
-            <AiDevelopmentArt />
           ) : i === 3 ? (
+            <AiDevelopmentArt />
+          ) : i === 4 ? (
             <ServicePlanningChart />
           ) : (
             <Phone slide={i} />
@@ -331,15 +343,28 @@ export function MoviePlayerGifs() {
   );
 }
 
+const projectArt = {
+  "sleep-manager": { icon: Moon, category: "ANALYSIS" },
+  "ai-news": { icon: Layers, category: "PROCESS" },
+  weather: { icon: Radio, category: "OBSERVATION" },
+  "bluetooth-controller": { icon: Code2, category: "CONTROL" },
+};
+
 export function Art({ i }: { i: number }) {
-  const Icon = [Layers, Radio, Code2][i];
+  const project = projects[i];
+  const { icon: Icon, category } = projectArt[project.slug];
   return (
-    <div className={"art art" + i}>
+    <div className={"art art-" + project.slug}>
       <small>
-        FIG. 0{i + 1} / {["PROCESS", "OBSERVATION", "CONTROL"][i]}
+        FIG. 0{i + 1} / {category}
       </small>
+      {project.aiAssisted && (
+        <span className="ai-badge" title="개발 과정에 AI 활용">
+          <Sparkles size={13} aria-hidden="true" /> AI 활용
+        </span>
+      )}
       <div className="artshape">
-        {i === 0 ? (
+        {project.slug === "ai-news" ? (
           <Image
             className="news-cover"
             src={newsCaptures[2].src}
@@ -348,11 +373,20 @@ export function Art({ i }: { i: number }) {
             height={1907}
             sizes="220px"
           />
-        ) : i === 1 ? (
-          <Image className="weather-cover" src="/weather/cover.webp" alt="에어시그널 날씨 앱 소개 이미지와 주간·야간 화면" width={1024} height={500} sizes="(max-width: 740px) 92vw, 420px" />
-        ) : (
-            <Image className="weather-cover" src="/controller/pump.webp" alt="BioBats Remote 장치의 펌프 제어 화면" width={1024} height={600} sizes="(max-width: 740px) 92vw, 420px" />
-        )}
+        ) : project.slug === "weather" ? (
+          <Image className="weather-cover" src="/weather/cover.webp" alt="에어시그널 날씨 앱 소개 이미지와 주간·야간 화면" width={1024} height={500} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 46vw, 630px" />
+        ) : project.slug === "bluetooth-controller" ? (
+          <Image className="weather-cover" src="/controller/pump.webp" alt="BioBats Remote 장치의 펌프 제어 화면" width={1024} height={600} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 46vw, 630px" />
+        ) : project.slug === "sleep-manager" ? (
+          <Image
+            className="sleep-cover"
+            src={sleepCover.src}
+            alt={sleepCover.alt}
+            width={sleepCover.width}
+            height={sleepCover.height}
+            sizes="140px"
+          />
+        ) : null}
       </div>
       <Icon className="corner" size={16} />
     </div>
@@ -420,10 +454,14 @@ export function Skills() {
     "BLE",
     "Bluetooth Classic",
     "MQTT",
+    "YAMNet",
+    "AudioRecord",
   ];
   const skillDescriptions: Record<string, string> = {
     "Bluetooth Classic": "RFCOMM 소켓으로 ESP32 장비와 연결하고 상태 수신·제어 명령 송신 처리",
     MQTT: "장비 메시지의 발행·구독 규격을 설계하고 앱과 펌웨어 사이의 상태 동기화 처리",
+    YAMNet: "기기에 내장한 공개 모델로 코골이 의심 구간과 음성 감지 구간 분류",
+    AudioRecord: "마이크 입력을 100ms 단위로 읽어 실시간 음량 그래프와 소리 감지에 활용",
   };
   const [tag, set] = useState(skills[0]);
   return (
