@@ -48,3 +48,53 @@ Android 프로젝트는 읽기 전용으로 조사했다. 아래 경로는 `app/
 - 홈 대표 프로젝트와 상세 탐색을 수면 매니저 → AI 뉴스 큐레이션 → 한눈에 보는 날씨 앱 → 바이오 에어로졸 장치 컨트롤러 → 프로젝트 기록 순으로 연결했다. 번호와 다음 링크는 대표 목록 순서에 맞추고 각 카드의 이미지는 프로젝트 식별자로 연결했다. Hero도 수면 매니저부터 시작한다.
 - 사용자가 확인한 개발 과정의 AI 활용을 수면 매니저 이미지 우측 상단에 ‘AI 활용’ 배지로 표시했다. 홈 푸터에는 ‘AI를 활용해 개발한 포트폴리오 웹사이트’ 문구를 추가했다.
 - 타입 검사, 린트, 운영 빌드 통과. Chrome에서 위 8개 너비와 두 테마의 배지 위치와 홈 푸터, Hero 5개 전환, 상세 4개의 번호와 다음 링크를 확인했다. 콘솔 오류와 홈 가로 넘침은 없었다.
+
+## 2027-01-03 · 기간 통계, 히트맵, 클립 내보내기 및 공유 디자인 갱신
+
+Android 프로젝트 `C:/Users/tekke/AndroidStudioProjects/YourDreamAndroid`의 소스와 진행 문서, 로컬 커밋 기록을 읽기 전용으로 조사했다. 2026년부터 2027년 1월 3일까지의 개발 기록이 확인되어 기간을 2026~2027로 갱신했다. 공개 저장소 연결과 개발·실기기 검증 진행 상태를 유지했다.
+
+### 최신 구현 근거
+
+| 항목 | 최신 소스에서 확인한 내용 | 관련 파일 (app/src/main/java/app/sleepmanager/ 기준) |
+|---|---|---|
+| 코골이 감지 경계 (FIX-18-01) | 후보 전체 최고점 방식에서 점수 0.5 이상 예측과 겹치는 100ms 프레임 병합 방식으로 변경, 미감지 간격에 따른 이벤트·클립 분리 | `audio/ClassifiedNoiseStream.kt`, `domain/detection/AudioClassifier.kt` |
+| 주·월간 집계 | 시작일과 현지 시각 기준 귀속, 유효 시간 1시간 이상 완료 세션, 진행 중 기간의 이전 동등 일수 비교, 합집합 지속 시간·가중 시간당 횟수·시간 비율, 음성 미분석 구분. 미분류 소음은 건수 집계 | `domain/session/PeriodStatistics.kt`, `domain/session/StatisticsPeriod.kt`, `domain/session/RecordingStatistics.kt` |
+| Compose 시각화 | ViewModel / StateFlow, Dispatchers.Default 집계, 기간 및 날짜 선택, Canvas 그래프·접근성·레이블 계산 재사용, 상세 기록 이동과 삭제 후 갱신, DataStore 최초 안내 | `ui/statistics/StatisticsViewModel.kt`, `StatisticsUiState.kt`, `StatisticsScreen.kt`, `StatisticsGraph.kt`, `StatisticsGraphModel.kt`, `data/StatisticsPreferences.kt` |
+| 히트맵 | 22시부터의 24시간 축, 시간별 유효 시간당 감지 건수, 미녹음·미감지·누락·표본 부족·미래·제외 상태. 셀 15분, 집중 분석 3일·60분 기준 및 인접 2시간 우선. 날짜 행 지연 구성과 UI-STAT-06 가시 열 및 여유 열 구성, 요약·격자·선택 상세 LazyColumn 항목 분리 | `domain/session/SnoringHeatmap.kt`, `ui/statistics/SnoringHeatmapCard.kt`, `StatisticsScreen.kt` |
+| 클립 관리 (CLIP-23-01) | 유형별 클립 재생·삭제와 더보기 메뉴의 파일 저장, 시스템 CreateDocument 선택기로 M4A 원본 복사본 저장, 기존 용량·기간 정책 유지 | `ui/SleepManagerScreen.kt`, `ui/session/SessionViewModel.kt`, `data/ClipStorage.kt` |
+
+UI-STAT-01은 Galaxy_S24_API_34 디버그 에뮬레이터에서 동일 계측 APK로 월간 히트맵 표시 후 gfxinfo 초기화, 가로·세로 왕복 각각 3회(총 12회 스와이프) 비교한 기록이다. 중앙값 2,200ms → 150ms, P90 4,650ms → 300ms, P95 4,950ms → 350ms였으며 전후 지연 프레임은 모두 100%였다. 단일 에뮬레이터 비교로 UI-STAT-06의 최초 진입 성능 및 실기기 성능은 미검증이다.
+
+계측 기록은 REVIEW-19-09, UI-STAT-01/04/05, UI-STAT-06/07 및 CLIP-23-01을 참고했다. 2027-01-03 CI-FIX-02의 기록상 Android CI #22 단위 테스트 및 APK 빌드는 통과했지만 남은 히트맵 탐색 계측 1건의 수정 후 CI 재검증은 대기 상태다. M4A 내보내기 시스템 파일 선택기 실기기 확인도 대기 중이다.
+
+### 통계 이미지 공유 공개 전 확인
+
+`PROGRESS_ISSUE.md` PLAN-23-11 및 `PROGRESS.md` DOMAIN-23-12~REVIEW-23-19에 공유 계획과 완료 기준을 확인했다. 현재 소스에는 공유 리포트 생성·FileProvider·Android Sharesheet 구현이 확인되지 않고 개발 작업 8건의 완료 표시가 없다. 따라서 상세에 요약형·상세형 PNG, 주간/월간 집계, 표시 옵션, 미리보기, 임시 읽기 권한 설계를 표시하고 구현 확인 대기로 표기했다. 공유 관련 Kotlin 파일명은 추가하지 않았다.
+
+공개 전 실제 앱에서 주·월간 4종 PNG 생성(1080×1350 및 1080×2400), 통계 수치 일치, 5종 옵션과 재배치, 공유 미리보기와 대상 파일 일치, 추가 저장소 권한 없는 임시 URI 전달, 공유 취소·오류·파일 정리, 기기 검증 및 CI 확인 필요.
+
+### 신규 화면
+
+기존 네 장을 보존하고 아래 여덟 장을 sharp 품질 90 WebP로 변환했다. 테스트 데이터가 사용된 계측 캡처만 추가했고, 공유 관련 이미지는 사용자 제공 ZIP의 디자인 시안으로 표시했다. 원본 비율과 크기를 유지했다.
+
+| 원본 상대 경로 | public/sleep-manager 파일 | 원본 크기 |
+|---|---|---|
+| build/statistics-review-final/statistics-review/weekly.png | statistics-weekly.webp | 1080×2277 |
+| build/statistics-review-final/statistics-review/weekly-selected.png | statistics-selected.webp | 1080×2277 |
+| app/build/statistics-heatmap-review/weekly-heatmap.png | heatmap.webp | 1080×2277 |
+| app/build/statistics-heatmap-review/weekly-heatmap-selected.png | heatmap-selected.webp | 1080×2277 |
+| stitch_ui/_2/screen.png | share-preview.webp | 390×1027 |
+| stitch_ui/v2_1080_1350_1/screen.png | report-weekly-summary.webp | 1080×1350 |
+| stitch_ui/v2_1080_2400_1/screen.png | report-weekly-detail.webp | 1080×2400 |
+| stitch_ui/v2_1080_2400_2/screen.png | report-monthly-detail.webp | 1080×2400 |
+
+홈 카드의 세 번째 이미지를 주간 통계로 교체하고 상세 갤러리를 6장으로 확장했다. 7개 목차, 주간 통계와 날짜 선택 화면, 히트맵과 선택 상세 비교, 공유 미리보기 및 리포트 시안 비교를 구성했다. 기존 네 구현 사례를 유지하면서 기간 집계·상태 동기화·히트맵 렌더링·공유 설계 사례를 추가했다. 이미지 확대는 기존 CaptureLink를 재사용했다.
+
+### 웹 검증 결과
+
+- `npm run check`, `npm run lint`, `npm run build` 통과. 수면 매니저 상세 정적 경로 생성 확인. `git diff --check` 통과.
+- 로컬 운영 빌드를 실제 Chrome의 Playwright 뷰포트로 확인했다. 홈 및 수면 매니저 상세의 다크·라이트 각각 360, 390, 430, 768, 1024, 1280, 1440, 1920px에서 가로 넘침 없음, 대표 카드 4개 및 통계 이미지 교체 확인.
+- 390·1440px에서 갤러리 6장 전환, 확대·두 배 확대·Escape 닫기, 7개 목차 앵커, 본문 이미지 8장 확대·다음 이미지·닫기 및 원본 비율을 확인했다.
+- 대표 카드, 통계 및 히트맵 비교, 공유 시안의 데스크톱·모바일 캡처를 시각 확인했다. 본문 이미지 가로 너비를 지정해 지연 로딩 전 공간을 유지하도록 보완했다.
+- 기존 프로젝트 8개 상세 경로를 390·1440px에서 정상 응답 및 제목 표시 확인했다. 최종 브라우저 검사에서 콘솔·페이지 오류와 실패 HTTP 응답은 없었다.
+- 웹 뷰포트 기반 브라우저 검사이며 실제 모바일 브라우저와 Android 앱 실행은 포함하지 않았다. Android 소스 및 문서는 수정하지 않았으며 원격 푸시·배포 없이 로컬 작업만 수행했다.

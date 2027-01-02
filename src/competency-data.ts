@@ -9,6 +9,7 @@ export const competencies = [
       { name: "한눈에 보는 날씨 앱", href: "/projects/weather" },
       { name: "Market Matcher", href: "/projects/market-matcher" },
       { name: "Lunch Betting", href: "/projects/lunch-betting" },
+      { name: "수면 매니저", href: "/projects/sleep-manager#statistics" },
     ],
   },
   {
@@ -46,7 +47,7 @@ export const skillCases = [
   ] },
   { skill: "Jetpack Compose", examples: [
     { project: "AI 뉴스 큐레이션", href: "/projects/ai-news#architecture", text: "Presenter의 요청 처리와 목록 UI 상태 연결" },
-    { project: "수면 매니저", href: "/projects/sleep-manager#architecture", text: "StateFlow 기반 녹음 통계 및 그래프 표시" },
+    { project: "수면 매니저", href: "/projects/sleep-manager#statistics", text: "StateFlow 기반 주·월간 통계, 날짜 선택 연동 및 24시간 히트맵 지연 렌더링" },
   ] },
   { skill: "Retrofit", examples: [
     { project: "Market Matcher", href: "/projects/market-matcher#deep", text: "비동기 REST 응답 DTO 변환과 화면 갱신" },
@@ -68,5 +69,14 @@ export const skillCases = [
   ] },
   { skill: "AudioRecord", examples: [
     { project: "수면 매니저", href: "/projects/sleep-manager#architecture", text: "100ms 단위 마이크 입력 프레임과 실시간 음량 분석" },
+  ] },
+  { skill: "Room / DataStore", examples: [
+    { project: "수면 매니저", href: "/projects/sleep-manager#privacy", text: "녹음·감지 기록 및 환경 설정 저장, 통계 최초 진입 안내 관리" },
+  ] },
+  { skill: "Coroutines / Flow", examples: [
+    { project: "수면 매니저", href: "/projects/sleep-manager#implementation", text: "오디오 수집·추론 분리, 유효 녹음 시간 기반 비동기 통계 집계" },
+  ] },
+  { skill: "MediaCodec / AAC", examples: [
+    { project: "수면 매니저", href: "/projects/sleep-manager#privacy", text: "선별 클립 AAC 인코딩과 M4A 내보내기" },
   ] },
 ];

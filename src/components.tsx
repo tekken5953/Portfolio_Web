@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { Droid, Terrain } from "./device";
 import { controllerScreens } from "./controller-data";
-import { sleepCaptures } from "./sleep-manager-data";
+import { sleepCaptures, sleepStatisticsCaptures } from "./sleep-manager-data";
 import { skillCases } from "./competency-data";
 import { CaptureLink } from "./capture-viewer";
 import type { movieCaptures } from "./archive-data";
@@ -405,7 +405,7 @@ export function Art({ i }: { i: number }) {
         ) : project.slug === "bluetooth-controller" ? (
           <Image src={controllerScreens[0].src} alt={controllerScreens[0].alt} width={controllerScreens[0].width} height={controllerScreens[0].height} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 53vw, 720px" />
         ) : project.slug === "sleep-manager" ? (
-          [sleepCaptures[2], sleepCover, sleepCaptures[3]].map((shot) => (
+          [sleepCaptures[2], sleepCover, sleepStatisticsCaptures[0]].map((shot) => (
             <Image
               key={shot.src}
               className="sleep-cover"

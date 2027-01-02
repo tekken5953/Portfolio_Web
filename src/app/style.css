@@ -2104,10 +2104,66 @@ figcaption {
 }
 .sleep-case .capture-gallery { background: #181d39; }
 .sleep-case .capture-device { border-color: #786f9d; }
+.sleep-case .capture-track { align-items: center; }
 .sleep-case .capture-options::before { background: #423c65; }
 .sleep-case .capture-choice small { color: #ded4ff; }
 .sleep-case .capture-choice { text-wrap: balance; }
 .sleep-case .casebody h2 { text-wrap: balance; }
+.sleep-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 3vw, 28px);
+  margin: 24px 0 12px;
+}
+.sleep-comparison figure {
+  min-width: 0;
+  margin: 0;
+}
+.sleep-share-preview figure:first-child a { max-width: 210px; }
+.sleep-share-preview figcaption { text-align: center; }
+.sleep-comparison a {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  max-width: 100%;
+}
+.sleep-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sleep-comparison figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  justify-content: stretch;
+  line-height: 1.5;
+}
+.sleep-comparison figcaption strong {
+  font-size: 15px;
+}
+.sleep-comparison figcaption span,
+.sleep-case .sleep-caption {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sleep-case .sleep-status {
+  display: inline-block;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.sleep-subheading { margin-top: 36px; }
 .sleep-rows > div,
 .sleep-note {
   border-top: 1px solid var(--line);
@@ -2213,6 +2269,10 @@ figcaption {
   .sleep-case .casebody aside { gap: 0 16px; }
   .sleep-case .casebody aside a { padding-block: 13px; }
   .sleep-rows > div, .audio-flow { grid-template-columns: 1fr; }
+  .sleep-comparison { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .sleep-comparison a { max-width: min(100%, 390px); }
+  .sleep-share-preview figure:first-child a { max-width: min(100%, 300px); }
+  .sleep-comparison figcaption { text-align: center; }
   .sleep-rows > div { gap: 4px; padding: 14px 0; }
   .audio-flow .nodes, .clip-limits {
     grid-template-columns: repeat(2, minmax(0, 1fr));

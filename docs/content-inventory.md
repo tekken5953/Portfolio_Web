@@ -4,7 +4,7 @@
 
 | 프로젝트 | 기술 설명의 중심 | 근거 수준 |
 |---|---|---|
-| [수면 매니저](project-analysis/sleep-manager.md) | 취침 환경 보정과 기기 내 소리 분류, 유효 녹음 시간 기반 통계 | 사용자 지정 Android 소스·검증 기록·실제 화면 4장 |
+| [수면 매니저](project-analysis/sleep-manager.md) | 취침 환경 보정과 기기 내 소리 분류, 주·월간 유효 녹음 통계, 24시간 히트맵, 클립 내보내기 및 공유 리포트 설계 | Android 소스·검증 기록·기존 캡처 4장·테스트 화면 4장·공유 디자인 시안 4장 |
 | [AI 기반 맞춤형 뉴스 큐레이션 앱](project-analysis/ai-news.md) | 기사 수집·로컬 페이징과 AI 요약의 경계 | Notion + 고정 커밋의 소스 |
 | [한눈에 보는 날씨 앱](project-analysis/weather.md) | 실외 예보와 실내 공기질을 한 화면에 담는 방식 | 공개 Notion 서술. 내부 구현·수치 미검증 |
 | [바이오 에어로졸 진단 장치 블루투스 컨트롤러](project-analysis/bluetooth-controller.md) | Classic 제어와 실시간 진행 상태 | 공개 Notion 서술. 내부 구현·수치 미검증 |

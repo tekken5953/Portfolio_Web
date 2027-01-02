@@ -1,7 +1,7 @@
 export const github = "https://github.com/tekken5953";
 export const techBlog = "https://tekken5953.tistory.com/";
 export const heroSlides = [
-  { slug: "sleep-manager", title: "수면 매니저", description: "취침 중 소리 감지와 녹음 기록", url: "/projects/sleep-manager" },
+  { slug: "sleep-manager", title: "수면 매니저", description: "온디바이스 소리 분석과 주·월간 통계", url: "/projects/sleep-manager" },
   { slug: "ai-news", title: "AI 뉴스 큐레이션", description: "관심 뉴스 탐색과 기사 요약", url: "/projects/ai-news" },
   { slug: "bluetooth-controller", title: "바이오 에어로졸 장치 컨트롤러", description: "Bluetooth 기반 장치 제어와 상태 확인", url: "/projects/bluetooth-controller" },
 ];
@@ -13,13 +13,13 @@ export const projects = [
     slug: "sleep-manager" as const,
     name: "수면 매니저",
     en: "Sleep Manager",
-    year: "2026",
+    year: "2026~2027",
     role: "Android 앱 개발",
     status: "개발 및 실기기 검증 진행 중",
     aiAssisted: true,
     summary:
-      "취침 중 주변 소리를 기기에서 분석하고 코골이 의심 구간과 녹음 통계를 기록하는 Android 앱",
-    tags: ["Kotlin", "Jetpack Compose", "YAMNet", "AudioRecord"],
+      "취침 중 소리를 기기에서 분석하고 코골이 의심 구간과 음성 감지 기록을 기간별 통계 및 히트맵으로 시각화하는 Android 앱",
+    tags: ["Kotlin", "Jetpack Compose", "YAMNet", "AudioRecord", "MVVM", "Room"],
     url: "/projects/sleep-manager",
   },
   {

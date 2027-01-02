@@ -27,7 +27,10 @@ export const milestones = [
   ] },
   { year: "2026", entries: [
     { title: "AI News", detail: "기사 수집과 AI 본문 요약", href: "/projects/ai-news" },
-    { title: "수면 매니저", detail: "온디바이스 소리 분류와 녹음 통계", href: "/projects/sleep-manager" },
+    { title: "수면 매니저", detail: "온디바이스 소리 분류와 환경 보정", href: "/projects/sleep-manager" },
+  ] },
+  { year: "2027", entries: [
+    { title: "수면 매니저", detail: "주·월간 통계, 24시간 히트맵과 클립 내보내기", href: "/projects/sleep-manager#statistics" },
   ] },
 ];
 
